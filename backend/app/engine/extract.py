@@ -19,7 +19,9 @@ _BARE_DOMAIN = re.compile(
     r"(?<![\w@.-])(?:[a-z0-9](?:[a-z0-9-]{0,62})\.){1,6}[a-z]{2,24}(?::\d{2,5})?(?:/[^\s<>\"']*)?(?![\w@])",
     re.IGNORECASE,
 )
-_PHONE = re.compile(r"(?<![\w.])(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\w)|(?<![\w.])1[68]00[\s-]?\d{2,4}[\s-]?\d{3,5}(?!\w)")
+_PHONE = re.compile(
+    r"(?<![\w.])(?:\+?91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\w)|(?<![\w.])1[68]00[\s-]?\d{2,4}[\s-]?\d{3,5}(?!\w)"
+)
 _AMOUNT = re.compile(
     r"(?:rs\.?|inr|₹)\s?\d[\d,]*(?:\.\d{1,2})?(?:\s?(?:lakhs?|crores?|k)\b)?"
     r"|\d[\d,]*(?:\.\d{1,2})?\s?(?:rs\b|rupees|rupaye|rupay|lakhs?\b|crores?\b|रुपये|रुपए|लाख|करोड)",
@@ -42,12 +44,35 @@ def _is_real_bare_domain(candidate: str) -> bool:
     last = host.rsplit(".", 1)[1]
     if last[0].isupper() and last[1:].islower() and not host[0].isupper():
         return False
-    looks_deliberate = "/" in candidate or "-" in host or host.lower().startswith("www.") or any(
-        c.isdigit() for c in host
+    looks_deliberate = (
+        "/" in candidate or "-" in host or host.lower().startswith("www.") or any(c.isdigit() for c in host)
     )
     common = parts.suffix.lower() in {
-        "com", "in", "co.in", "org", "net", "info", "online", "site", "xyz", "top", "app", "io", "shop",
-        "club", "live", "ly", "me", "co", "link", "click", "bank.in", "gov.in", "org.in", "vip", "store",
+        "com",
+        "in",
+        "co.in",
+        "org",
+        "net",
+        "info",
+        "online",
+        "site",
+        "xyz",
+        "top",
+        "app",
+        "io",
+        "shop",
+        "club",
+        "live",
+        "ly",
+        "me",
+        "co",
+        "link",
+        "click",
+        "bank.in",
+        "gov.in",
+        "org.in",
+        "vip",
+        "store",
     }
     return looks_deliberate or common
 
@@ -78,7 +103,9 @@ def extract(message: NormalisedText) -> Extracted:
             urls.append(FoundUrl(raw, Span(start, end)))
 
     for match in UPI_ID.finditer(text):
-        followed_by_domain = text[match.end() : match.end() + 1] == "." and text[match.end() + 1 : match.end() + 2].isalpha()
+        followed_by_domain = (
+            text[match.end() : match.end() + 1] == "." and text[match.end() + 1 : match.end() + 2].isalpha()
+        )
         if followed_by_domain or _overlaps(match.start(), match.end(), taken):
             continue  # name@gmail.com is an email address, not a UPI ID
         span = Span(match.start(), match.end())

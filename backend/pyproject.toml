@@ -10,12 +10,14 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "S", "SIM", "RUF"]
 # RUF001-003 complain about non-Latin letters; this project is full of Hindi on purpose.
-ignore = ["RUF001", "RUF002", "RUF003", "B008", "S311"]
+# E501: the formatter already wraps code; only long sentences remain.
+# SIM905: a word list written as "a b c".split() is easier to read and extend.
+ignore = ["RUF001", "RUF002", "RUF003", "B008", "S311", "E501", "SIM905"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/*" = ["S", "E501"]
-"app/engine/rule_catalog.py" = ["E501"]
-"app/engine/advice.py" = ["E501"]
+"tests/*" = ["S"]
+# Settings must be in place before the app is imported.
+"tests/conftest.py" = ["S", "E402"]
 
 [tool.mypy]
 python_version = "3.12"

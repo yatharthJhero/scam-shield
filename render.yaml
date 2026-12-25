@@ -1,0 +1,23 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: scam-shield-api
+    runtime: python
+    plan: free
+    region: singapore # closest region to India
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    # The free plan has no separate release step, so migrations run just before the server starts.
+    startCommand: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1 --no-access-log
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.6
+      - key: ENVIRONMENT
+        value: production
+      - key: DATABASE_URL # paste the Neon address in the dashboard
+        sync: false
+      - key: ALLOWED_ORIGINS # the Vercel website address
+        sync: false
+      - key: TRUSTED_PROXY_HOPS # see docs/NEEDS_ME.md for how to check this value
+        value: 1

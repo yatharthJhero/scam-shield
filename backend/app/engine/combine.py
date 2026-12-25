@@ -38,7 +38,8 @@ def find_combinations(signals: list[Signal]) -> list[Signal]:
     groups = {s.group for s in signals}
     combos: list[Signal] = []
     if "authority" in groups and (
-        ("threat" in groups and ("money" in groups or "secrecy" in groups)) or ("secrecy" in groups and "money" in groups)
+        ("threat" in groups and ("money" in groups or "secrecy" in groups))
+        or ("secrecy" in groups and "money" in groups)
     ):
         combos.append(COMBO_AUTHORITY.to_signal())
     if "job" in groups and "advance_fee" in ids:

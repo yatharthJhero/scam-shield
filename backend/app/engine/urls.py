@@ -4,6 +4,7 @@ Nothing here opens, expands or previews a link. Visiting it could tell the scamm
 the message was read, and would let strangers make our server request any address.
 """
 
+import contextlib
 import ipaddress
 import re
 from urllib.parse import unquote, urlsplit
@@ -97,7 +98,12 @@ def _one_edit_apart(a: str, b: str) -> bool:
         diff = [i for i, (x, y) in enumerate(zip(a, b, strict=True)) if x != y]
         if len(diff) == 1:
             return True
-        return len(diff) == 2 and diff[1] == diff[0] + 1 and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]]
+        return (
+            len(diff) == 2
+            and diff[1] == diff[0] + 1
+            and a[diff[0]] == b[diff[1]]
+            and a[diff[1]] == b[diff[0]]
+        )
     longer, shorter = (a, b) if len(a) > len(b) else (b, a)
     return any(longer[:i] + longer[i + 1 :] == shorter for i in range(len(longer)))
 
@@ -106,7 +112,9 @@ def _imitates(token: str) -> bool:
     plain = token.translate(_DIGIT_SWAPS).replace("rn", "m").replace("vv", "w")
     for brand in BRANDS:
         for keyword in brand.keywords:
-            if plain != token and (plain == keyword or (len(keyword) >= _MIN_LOOKALIKE_LENGTH and keyword in plain)):
+            if plain != token and (
+                plain == keyword or (len(keyword) >= _MIN_LOOKALIKE_LENGTH and keyword in plain)
+            ):
                 return True
             if len(keyword) >= _MIN_LOOKALIKE_LENGTH + 1 and _one_edit_apart(token, keyword):
                 return True
@@ -142,10 +150,8 @@ def _check_name(found: FoundUrl, host: str, rest: str) -> list[Signal]:
     has_foreign_letters = not host.isascii() or "xn--" in host
     if has_foreign_letters:
         signals.append(URL_PUNYCODE.to_signal(found.span))
-        try:
+        with contextlib.suppress(UnicodeError):
             host = host.encode("ascii").decode("idna") if "xn--" in host else host
-        except UnicodeError:
-            pass
 
     folded = fold(host)
     tokens = [t for t in re.split(r"[.\-_]", folded) if t]

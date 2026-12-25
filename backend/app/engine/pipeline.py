@@ -4,6 +4,7 @@ import re
 
 from app.engine.combine import combine
 from app.engine.extract import extract
+from app.engine.job import JobDetails, job_signals
 from app.engine.language import detect_language
 from app.engine.normalise import normalise
 from app.engine.rules import find_text_signals
@@ -21,7 +22,7 @@ def _has_enough_text(text: str) -> bool:
     return len(words) >= _MIN_WORDS
 
 
-def analyse(text: str) -> AnalysisResult:
+def analyse(text: str, job: JobDetails | None = None) -> AnalysisResult:
     message = normalise(text)
     language = detect_language(text.lower())
     extracted = extract(message)
@@ -29,10 +30,15 @@ def analyse(text: str) -> AnalysisResult:
     signals: list[Signal] = find_text_signals(message)
     url_reports = tuple(check_url(found) for found in extracted.urls)
     seen = {s.id for s in signals}
-    for signal in [s for r in url_reports for s in r.signals] + [s for u in extracted.upi for s in check_upi(u)]:
+    for signal in [s for r in url_reports for s in r.signals] + [
+        s for u in extracted.upi for s in check_upi(u)
+    ]:
         if signal.id not in seen:  # ten bad links are one kind of warning, not ten
             seen.add(signal.id)
             signals.append(signal)
+
+    if job is not None:
+        signals.extend(job_signals(job, signals))
 
     enough = _has_enough_text(message.text) or bool(extracted.urls or extracted.upi)
     verdict = combine(signals, enough)
@@ -48,3 +54,7 @@ def analyse(text: str) -> AnalysisResult:
         model_version=None,
         phones=extracted.phones,
     )
+
+
+def model_version() -> str | None:
+    return None

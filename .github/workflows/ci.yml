@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: backend
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: scamshield
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 3s --health-timeout 3s --health-retries 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version-file: backend/.python-version
+          cache: pip
+          cache-dependency-path: backend/requirements*.txt
+      - run: pip install -r requirements-dev.txt
+      - name: Lint
+        run: ruff check . && ruff format --check .
+      - name: Types
+        run: mypy app
+      - name: Tests on PostgreSQL
+        env:
+          TEST_DATABASE_URL: postgresql://postgres:ci-only@localhost:5432/scamshield
+        run: pytest -q
+      - name: Migrations can be undone and redone
+        env:
+          DATABASE_URL: postgresql://postgres:ci-only@localhost:5432/scamshield
+        run: alembic upgrade head && alembic downgrade base && alembic upgrade head
+      - name: Known vulnerabilities
+        run: pip-audit -r requirements.txt

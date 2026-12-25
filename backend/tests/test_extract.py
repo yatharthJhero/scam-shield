@@ -65,7 +65,18 @@ def test_upi_problems(link: str, problem: str) -> None:
     assert problem in parse_upi_link(link).problems
 
 
-@pytest.mark.parametrize("raw", ["http://", "http://[::1", "http://[::1]/x", "http://%zz", "http://.", "http://a@", "https://" + "a" * 5000])
+@pytest.mark.parametrize(
+    "raw",
+    [
+        "http://",
+        "http://[::1",
+        "http://[::1]/x",
+        "http://%zz",
+        "http://.",
+        "http://a@",
+        "https://" + "a" * 5000,
+    ],
+)
 def test_broken_links_do_not_crash(raw: str) -> None:
     check_url(FoundUrl(raw, Span(0, 1)))
 
