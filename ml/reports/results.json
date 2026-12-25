@@ -345,8 +345,8 @@
   },
   "cost": {
     "whole_analysis": {
-      "median_ms": 1.23,
-      "p95_ms": 4.12
+      "median_ms": 1.28,
+      "p95_ms": 4.57
     },
     "model_file_mb": 0.29,
     "model_memory_mb": 7.5

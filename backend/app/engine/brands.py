@@ -1,7 +1,8 @@
 """Well-known names and the domains that really belong to them.
 
 Being on this list only stops the "wrong website" warning. It never makes us call a link
-safe. Sources and check dates: docs/SOURCES.md.
+safe. Every address was opened on 2026-12-25 (docs/SOURCES.md). Only add one after opening it:
+an old bank address, kotakbank.com, turned out to be for sale to anybody.
 """
 
 from dataclasses import dataclass
@@ -17,23 +18,23 @@ class Brand:
 
 BRANDS: tuple[Brand, ...] = (
     Brand("State Bank of India", ("sbi", "onlinesbi", "sbiyono", "yonosbi", "statebankofindia", "sbicard"),
-          ("sbi.co.in", "onlinesbi.sbi", "bank.sbi", "onlinesbi.com", "sbicard.com", "statebankofindia.com", "sbi")),
+          ("sbi.co.in", "onlinesbi.sbi", "bank.sbi", "sbicard.com", "sbi")),
     Brand("HDFC Bank", ("hdfc", "hdfcbank"), ("hdfcbank.com", "hdfc.com", "hdfcbank.net", "hdfclife.com", "hdfcsec.com", "hdfcfund.com", "hdfcergo.com")),
     Brand("ICICI Bank", ("icici", "icicibank"), ("icicibank.com", "icicidirect.com", "iciciprulife.com", "icicilombard.com")),
-    Brand("Axis Bank", ("axisbank",), ("axisbank.com", "axisbank.co.in")),
-    Brand("Kotak Mahindra Bank", ("kotak", "kotakbank"), ("kotak.com", "kotak.in", "kotakbank.com", "kotaksecurities.com")),
-    Brand("Punjab National Bank", ("pnb", "pnbindia", "pnbone"), ("pnbindia.in", "netpnb.com", "pnbhousing.com")),
+    Brand("Axis Bank", ("axisbank",), ("axisbank.com",)),
+    Brand("Kotak Mahindra Bank", ("kotak", "kotakbank"), ("kotak.com", "kotaksecurities.com")),
+    Brand("Punjab National Bank", ("pnb", "pnbindia", "pnbone"), ("pnbindia.in", "pnbhousing.com")),
     Brand("Bank of Baroda", ("bankofbaroda", "bobworld"), ("bankofbaroda.in", "bankofbaroda.com", "bobworld.com")),
-    Brand("Canara Bank", ("canarabank",), ("canarabank.com", "canarabank.in")),
-    Brand("IndusInd Bank", ("indusind",), ("indusind.com",)),
-    Brand("Paytm", ("paytm",), ("paytm.com", "paytm.in", "paytmbank.com", "paytm.me", "paytmmoney.com")),
+    Brand("Canara Bank", ("canarabank",), ("canarabank.com",)),
+    Brand("IndusInd Bank", ("indusind",), ()),
+    Brand("Paytm", ("paytm",), ("paytm.com", "paytmbank.com", "paytm.me", "paytmmoney.com")),
     Brand("PhonePe", ("phonepe",), ("phonepe.com", "phon.pe")),
     Brand("Google Pay", ("googlepay", "gpay"), ("google.com",)),
     Brand("BHIM / NPCI", ("npci", "bhimupi"), ("npci.org.in", "bhimupi.org.in")),
     Brand("Reserve Bank of India", ("rbi", "reservebank"), ("rbi.org.in",)),
-    Brand("India Post", ("indiapost",), ("indiapost.gov.in", "ippbonline.com")),
+    Brand("India Post", ("indiapost",), ("indiapost.gov.in",)),
     Brand("UIDAI Aadhaar", ("uidai", "aadhaar", "aadhar"), ("uidai.gov.in",)),
-    Brand("Income Tax Department", ("incometax",), ("incometax.gov.in", "incometaxindia.gov.in", "incometaxindiaefiling.gov.in")),
+    Brand("Income Tax Department", ("incometax",), ("incometax.gov.in", "incometaxindia.gov.in")),
     Brand("IRCTC", ("irctc",), ("irctc.co.in", "irctc.com", "irctctourism.com")),
     Brand("LIC", ("licindia",), ("licindia.in",)),
     Brand("Amazon", ("amazon",), ("amazon.in", "amazon.com", "amzn.in", "amzn.to", "amazonaws.com", "amazonpay.in", "aboutamazon.in", "amazon.jobs", "amazon.co.uk")),
@@ -43,8 +44,8 @@ BRANDS: tuple[Brand, ...] = (
     Brand("Delhivery", ("delhivery",), ("delhivery.com",)),
     Brand("DTDC", ("dtdc",), ("dtdc.in", "dtdc.com")),
     Brand("FedEx", ("fedex",), ("fedex.com",)),
-    Brand("DHL", ("dhl",), ("dhl.com", "dhl.de", "dhl.in")),
-    Brand("Airtel", ("airtel",), ("airtel.in", "airtel.com", "airtelbank.com")),
+    Brand("DHL", ("dhl",), ("dhl.com", "dhl.de")),
+    Brand("Airtel", ("airtel",), ("airtel.in", "airtel.com")),
     Brand("Jio", ("jio", "reliancejio", "myjio"), ("jio.com", "jiomart.com", "jiocinema.com", "jiosaavn.com")),
     Brand("WhatsApp", ("whatsapp",), ("whatsapp.com", "wa.me", "whatsapp.net")),
     Brand("Netflix", ("netflix",), ("netflix.com",)),

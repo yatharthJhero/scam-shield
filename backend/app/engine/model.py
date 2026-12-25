@@ -12,6 +12,7 @@ import re
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
+from itertools import pairwise
 from pathlib import Path
 
 from app.engine.combine import SUSPICIOUS_THRESHOLD
@@ -63,7 +64,7 @@ def tokenise(message: NormalisedText) -> list[Token]:
 
 def word_features(values: list[str]) -> list[str]:
     """Single words and pairs of neighbours: "otp", "share otp"."""
-    return values + [f"{a} {b}" for a, b in zip(values, values[1:], strict=False)]
+    return values + [f"{a} {b}" for a, b in pairwise(values)]
 
 
 def char_features(values: list[str]) -> list[str]:

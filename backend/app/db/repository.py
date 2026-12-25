@@ -2,7 +2,7 @@
 
 import uuid
 from collections import Counter
-from datetime import UTC, datetime, timedelta
+from datetime import timedelta
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session, joinedload
@@ -115,12 +115,7 @@ def open_session(db: Session, admin: AdminUser, hours: int) -> tuple[str, str]:
 
 def find_session(db: Session, token: str) -> AdminSession | None:
     row = db.get(AdminSession, hash_token(token))
-    if row is None:
-        return None
-    expires = (
-        row.expires_at if row.expires_at.tzinfo else row.expires_at.replace(tzinfo=UTC)
-    )  # SQLite drops the zone
-    return row if expires > datetime.now(UTC) else None
+    return row if row and row.expires_at > utc_now() else None
 
 
 def close_session(db: Session, token: str) -> None:

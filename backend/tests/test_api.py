@@ -259,6 +259,7 @@ def test_review_flow(client: TestClient) -> None:
     headers = login(client)
     page = client.get(f"{V1}/admin/feedback", params={"page_size": 1}).json()
     assert page["total"] == 2 and len(page["items"]) == 1
+    assert page["items"][0]["created_at"].endswith("Z"), "without a zone, browsers show the wrong hour"
     wrong = client.get(f"{V1}/admin/feedback", params={"verdict": "incorrect"}).json()["items"]
     assert len(wrong) == 1
 

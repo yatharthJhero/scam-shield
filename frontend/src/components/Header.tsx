@@ -2,11 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { useLanguage } from "@/lib/i18n";
 
 export function Header() {
   const { t, lang, setLang } = useLanguage();
   const path = usePathname();
+  const nav = useRef<HTMLElement>(null);
   const other = lang === "en" ? "hi" : "en";
   const links: [string, string][] = [
     ["/", t.nav.check],
@@ -15,6 +17,12 @@ export function Header() {
     ["/insights", t.nav.insights],
     ["/about", t.nav.about],
   ];
+
+  // On a phone the menu is wider than the screen: bring the current page into view.
+  useEffect(() => {
+    const current = nav.current?.querySelector<HTMLElement>("[aria-current=page]");
+    if (nav.current && current) nav.current.scrollLeft = current.offsetLeft - nav.current.offsetLeft - 16;
+  }, [path, lang]);
 
   return (
     <header className="bg-ink text-white">
@@ -39,7 +47,7 @@ export function Header() {
         >
           {t.nav.help}
         </Link>
-        <nav aria-label={t.menu} className="-mx-4 w-screen max-w-[calc(100%+2rem)] overflow-x-auto px-2">
+        <nav ref={nav} aria-label={t.menu} className="-mx-4 w-screen max-w-[calc(100%+2rem)] overflow-x-auto px-2">
           <ul className="flex whitespace-nowrap">
             {links.map(([href, label]) => (
               <li key={href}>

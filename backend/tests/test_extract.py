@@ -1,3 +1,4 @@
+import re
 import socket
 
 import pytest
@@ -100,3 +101,18 @@ def test_analysis_never_uses_the_network(monkeypatch: pytest.MonkeyPatch) -> Non
     monkeypatch.setattr(socket.socket, "connect", refuse)
     monkeypatch.setattr(socket, "getaddrinfo", refuse)
     analyse("Open http://sbi-kyc-update.example/login and https://bit.ly/abc")
+
+
+def test_every_official_domain_is_a_plain_domain() -> None:
+    from app.engine.brands import BRANDS
+
+    for brand in BRANDS:
+        assert isinstance(brand.domains, tuple), brand.name
+        assert all(re.fullmatch(r"[a-z0-9-]+(\.[a-z]{2,4}){1,2}|sbi", d) for d in brand.domains), brand.name
+
+
+def test_an_expired_bank_domain_is_not_official() -> None:
+    from app.engine.urls import is_official
+
+    assert not is_official("kotakbank.com")
+    assert is_official("kotak.bank.in")

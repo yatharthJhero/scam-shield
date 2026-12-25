@@ -31,7 +31,10 @@ async function request<T>(url: string, init: RequestInit = {}): Promise<T> {
     if (typeof navigator !== "undefined" && !navigator.onLine) throw new ApiError("offline");
     throw new ApiError(error instanceof DOMException && error.name === "TimeoutError" ? "timeout" : "server");
   }
-  if (!response.ok) throw new ApiError(problemFor(response.status));
+  if (!response.ok) {
+    await response.text().catch(() => undefined);
+    throw new ApiError(problemFor(response.status));
+  }
   return (response.status === 204 ? undefined : await response.json()) as T;
 }
 
@@ -45,7 +48,10 @@ function post<T>(url: string, body: unknown, headers: Record<string, string> = {
 
 /** Ask the server to start as soon as the page opens, so it is ready when the user is. */
 export function wakeServer(): void {
-  void fetch(`${PUBLIC}/health`).catch(() => undefined);
+  // The answer is read, although unused, so that the browser can close the request.
+  void fetch(`${PUBLIC}/health`)
+    .then((response) => response.text())
+    .catch(() => undefined);
 }
 
 export const analyze = (text: string, inputType: InputType, language: Lang) =>

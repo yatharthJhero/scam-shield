@@ -49,6 +49,17 @@ def test_a_scam_without_known_phrases_is_caught_and_highlighted() -> None:
     assert signal.span is not None and SCAM[signal.span.start : signal.span.end].strip()
 
 
+def test_model_does_not_cut_a_rule_highlight_in_two() -> None:
+    result = analyse(
+        "Your KYC has expired. Account will be blocked today. Update: http://sbi-kyc-update.example/login"
+    )
+    spans = [(s.id, s.span) for s in result.signals if s.span]
+    ours = next((span for name, span in spans if name == "wording_model"), None)
+    assert ours is None or all(
+        s.end <= ours.start or ours.end <= s.start for name, s in spans if name != "wording_model"
+    )
+
+
 def test_model_alone_can_never_say_high_risk() -> None:
     model = load_model()
     assert model is not None

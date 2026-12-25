@@ -126,10 +126,8 @@ export function Checker() {
             ))}
           </div>
 
+          <div id="check-panel" role="tabpanel" aria-labelledby={`tab-${tab}`}>
           <form
-            id="check-panel"
-            role="tabpanel"
-            aria-labelledby={`tab-${tab}`}
             className="space-y-4 p-4 sm:p-6"
             onSubmit={(event) => {
               event.preventDefault();
@@ -215,6 +213,7 @@ export function Checker() {
               </div>
             )}
           </form>
+          </div>
         </div>
 
         <aside aria-labelledby="samples-title">

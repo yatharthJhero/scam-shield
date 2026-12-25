@@ -1,6 +1,7 @@
 """The whole analysis, one step after another. Works without a web server or database."""
 
 import re
+from dataclasses import replace
 
 from app.engine.combine import combine
 from app.engine.extract import extract
@@ -57,6 +58,13 @@ def asks_for_response(message: NormalisedText, extracted: Extracted, urls: tuple
     return bool(extracted.phones or _EMAIL.search(message.text) or any(not u.is_official for u in urls))
 
 
+def _without_double_highlight(opinion: Signal, others: list[Signal]) -> Signal:
+    """When a rule already marks these words, a second mark only cuts the highlight into pieces."""
+    span = opinion.span
+    taken = span and any(s.span and s.span.start < span.end and span.start < s.span.end for s in others)
+    return replace(opinion, span=None) if taken else opinion
+
+
 def analyse(text: str, job: JobDetails | None = None) -> AnalysisResult:
     message = normalise(text)
     language = detect_language(text.lower())
@@ -71,7 +79,7 @@ def analyse(text: str, job: JobDetails | None = None) -> AnalysisResult:
         wants_response = asks_for_response(message, extracted, url_reports)
         probability, opinion = model_signal(message, model, wants_response)
         if opinion is not None:
-            signals.append(opinion)
+            signals.append(_without_double_highlight(opinion, signals))
 
     verdict = combine(signals, has_enough_information(message, extracted))
     return AnalysisResult(
