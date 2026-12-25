@@ -28,7 +28,7 @@ A multilingual transformer was **not tried**: this computer did not have the fre
 
 ### Why the best F1 was not chosen
 
-The choice was made on validation data. There, the model alone flagged 4.9% of genuine bank messages, and rules + model flagged none. A false alarm on a real bank message is the mistake this product must avoid most. The rules are also needed to explain a result and to reach High risk. The price is lower recall.
+The choice was made on validation data. There, the model alone flagged 4.9% of genuine bank messages, and rules + model flagged none. A false alarm on a real bank message is the mistake this product must avoid most. The test set later showed the same pattern: the model alone flagged 6 of 167 bank messages, the combination 1. In total the combination flags more genuine messages (23 against 14), mostly messages that people had reported as suspicious. The rules are also needed to explain a result and to reach High risk. The price is lower recall.
 
 ### By language
 

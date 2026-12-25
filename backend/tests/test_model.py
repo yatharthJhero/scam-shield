@@ -69,6 +69,12 @@ def test_model_alone_can_never_say_high_risk() -> None:
     assert combine([signal]).level is not RiskLevel.HIGH
 
 
+def test_the_model_is_never_shown_as_a_strong_sign() -> None:
+    text = "Your KYC has expired. Account will be blocked today. Update: http://sbi-kyc-update.example/login"
+    opinion = next(s for s in analyse(text).signals if s.id == "wording_model")
+    assert opinion.weight == 40 and opinion.severity == "medium"
+
+
 @pytest.mark.parametrize(
     ("points", "wants_response", "expected"), [(40, True, False), (40, False, True), (10, True, True)]
 )

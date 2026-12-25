@@ -121,7 +121,8 @@ class Signal:
 
     @property
     def severity(self) -> Severity:
-        if self.floor == RiskLevel.HIGH or self.weight >= 30:
+        # The model's opinion is a hint, however sure it is, so it is never shown as strong.
+        if self.floor == RiskLevel.HIGH or (self.weight >= 30 and self.group != "model"):
             return Severity.STRONG
         return Severity.MEDIUM if self.weight >= 15 else Severity.WEAK
 
