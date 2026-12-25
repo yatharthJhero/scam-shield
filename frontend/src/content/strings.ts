@@ -3,7 +3,6 @@
 const en = {
   siteName: "Scam Shield",
   skip: "Skip to main content",
-  languageLabel: "Language",
   menu: "Menu",
   nav: {
     check: "Check a message",
@@ -183,7 +182,6 @@ export type Strings = typeof en;
 const hi: Strings = {
   siteName: "Scam Shield",
   skip: "सीधे मुख्य हिस्से पर जाएँ",
-  languageLabel: "भाषा",
   menu: "मेन्यू",
   nav: {
     check: "संदेश जाँचें",

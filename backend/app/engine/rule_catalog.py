@@ -1008,10 +1008,10 @@ COMBO_BANK_LINK = Rule(
     "combo_account_link",
     "combo",
     16,
-    Bilingual("Account warning together with a link or number", "खाते की चेतावनी के साथ लिंक या नंबर"),
+    Bilingual("A warning that comes with its own link or number", "चेतावनी के साथ अपना ही लिंक या नंबर"),
     Bilingual(
-        "It scares you about your account and then gives its own link or number to fix it. Use the bank's app or the number on your card instead.",
-        "यह खाते को लेकर डराता है और फिर उसे ठीक करने के लिए अपना ही लिंक या नंबर देता है। इसके बजाय बैंक का ऐप या कार्ड पर लिखा नंबर इस्तेमाल करें।",
+        "It worries you about an account or service, then offers its own link or number to fix it. Use the official app, or the number on your card or bill.",
+        "यह खाते या सेवा को लेकर डराता है और फिर उसे ठीक करने के लिए अपना ही लिंक या नंबर देता है। इसके बजाय आधिकारिक ऐप, या कार्ड या बिल पर लिखा नंबर इस्तेमाल करें।",
     ),
     (T.BANK_KYC,),
 )

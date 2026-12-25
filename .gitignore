@@ -29,3 +29,6 @@ Thumbs.db
 !.vscode/settings.json
 
 frontend/public/ocr/
+
+# local test leftovers
+frontend/e2e/*.tmp.mjs
