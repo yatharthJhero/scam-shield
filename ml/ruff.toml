@@ -1,0 +1,10 @@
+extend = "../backend/pyproject.toml"
+src = ["src", "../backend"]
+
+[lint]
+extend-ignore = ["S101", "S603", "S310", "E402"]
+
+[lint.isort]
+# common.py adds the backend to the import path, so it must come before "app".
+force-to-top = ["common"]
+known-first-party = ["app", "common", "engine_runner", "prepare", "train"]

@@ -1,0 +1,391 @@
+{
+  "version": "tfidf-lr-1.0.0",
+  "train_messages": 11194,
+  "validation_messages": 2051,
+  "settings_tried": [
+    {
+      "features": "words",
+      "C": 1.0,
+      "val_pr_auc": 0.9898
+    },
+    {
+      "features": "words",
+      "C": 4.0,
+      "val_pr_auc": 0.9928
+    },
+    {
+      "features": "words",
+      "C": 16.0,
+      "val_pr_auc": 0.9937
+    },
+    {
+      "features": "characters",
+      "C": 1.0,
+      "val_pr_auc": 0.9848
+    },
+    {
+      "features": "characters",
+      "C": 4.0,
+      "val_pr_auc": 0.9874
+    },
+    {
+      "features": "characters",
+      "C": 16.0,
+      "val_pr_auc": 0.9876
+    },
+    {
+      "features": "both",
+      "C": 1.0,
+      "val_pr_auc": 0.9912
+    },
+    {
+      "features": "both",
+      "C": 4.0,
+      "val_pr_auc": 0.9926
+    },
+    {
+      "features": "both",
+      "C": 16.0,
+      "val_pr_auc": 0.9935
+    }
+  ],
+  "chosen_C": 16.0,
+  "model_alone_cut": 0.89,
+  "model_alone_validation": {
+    "f1": 0.9182,
+    "false_alarms": 0.0139,
+    "bank_false_alarms": 0.0488
+  },
+  "fusion_tried": [
+    {
+      "start": 0.3,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.3,
+      "max_points": 25,
+      "val_f1": 0.7629,
+      "val_false_alarms": 0.0025,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8578,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.3,
+      "max_points": 30,
+      "val_f1": 0.8542,
+      "val_false_alarms": 0.0088,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8807,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.3,
+      "max_points": 35,
+      "val_f1": 0.8679,
+      "val_false_alarms": 0.0126,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8936,
+      "hindi_cv_false_alarms": 0.0296
+    },
+    {
+      "start": 0.3,
+      "max_points": 40,
+      "val_f1": 0.8735,
+      "val_false_alarms": 0.0139,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.9011,
+      "hindi_cv_false_alarms": 0.0333
+    },
+    {
+      "start": 0.4,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.4,
+      "max_points": 25,
+      "val_f1": 0.7525,
+      "val_false_alarms": 0.0025,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8552,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.4,
+      "max_points": 30,
+      "val_f1": 0.8495,
+      "val_false_alarms": 0.0088,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8807,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.4,
+      "max_points": 35,
+      "val_f1": 0.8643,
+      "val_false_alarms": 0.0126,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8908,
+      "hindi_cv_false_alarms": 0.0259
+    },
+    {
+      "start": 0.4,
+      "max_points": 40,
+      "val_f1": 0.8694,
+      "val_false_alarms": 0.0126,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8941,
+      "hindi_cv_false_alarms": 0.0333
+    },
+    {
+      "start": 0.5,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.5,
+      "max_points": 25,
+      "val_f1": 0.733,
+      "val_false_alarms": 0.0025,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8501,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.5,
+      "max_points": 30,
+      "val_f1": 0.8447,
+      "val_false_alarms": 0.0088,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8758,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.5,
+      "max_points": 35,
+      "val_f1": 0.861,
+      "val_false_alarms": 0.0101,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8812,
+      "hindi_cv_false_alarms": 0.0259
+    },
+    {
+      "start": 0.5,
+      "max_points": 40,
+      "val_f1": 0.8663,
+      "val_false_alarms": 0.0126,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8932,
+      "hindi_cv_false_alarms": 0.0259
+    },
+    {
+      "start": 0.6,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.6,
+      "max_points": 25,
+      "val_f1": 0.7103,
+      "val_false_alarms": 0.0025,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8475,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.6,
+      "max_points": 30,
+      "val_f1": 0.8372,
+      "val_false_alarms": 0.0076,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8709,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.6,
+      "max_points": 35,
+      "val_f1": 0.8516,
+      "val_false_alarms": 0.0088,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8758,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.6,
+      "max_points": 40,
+      "val_f1": 0.8611,
+      "val_false_alarms": 0.0113,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8812,
+      "hindi_cv_false_alarms": 0.0259
+    },
+    {
+      "start": 0.7,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.7,
+      "max_points": 25,
+      "val_f1": 0.6889,
+      "val_false_alarms": 0.0025,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8449,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.7,
+      "max_points": 30,
+      "val_f1": 0.8275,
+      "val_false_alarms": 0.0076,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8709,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.7,
+      "max_points": 35,
+      "val_f1": 0.8442,
+      "val_false_alarms": 0.0088,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8734,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.7,
+      "max_points": 40,
+      "val_f1": 0.8505,
+      "val_false_alarms": 0.0088,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8758,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.8,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.8,
+      "max_points": 25,
+      "val_f1": 0.6499,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8397,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.8,
+      "max_points": 30,
+      "val_f1": 0.8156,
+      "val_false_alarms": 0.005,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8609,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.8,
+      "max_points": 35,
+      "val_f1": 0.8291,
+      "val_false_alarms": 0.0076,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8709,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.8,
+      "max_points": 40,
+      "val_f1": 0.8393,
+      "val_false_alarms": 0.0076,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8709,
+      "hindi_cv_false_alarms": 0.0222
+    },
+    {
+      "start": 0.9,
+      "max_points": 0,
+      "val_f1": 0.1937,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8037,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.9,
+      "max_points": 25,
+      "val_f1": 0.579,
+      "val_false_alarms": 0.0013,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8364,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.9,
+      "max_points": 30,
+      "val_f1": 0.7803,
+      "val_false_alarms": 0.0025,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8494,
+      "hindi_cv_false_alarms": 0.0148
+    },
+    {
+      "start": 0.9,
+      "max_points": 35,
+      "val_f1": 0.8032,
+      "val_false_alarms": 0.005,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8578,
+      "hindi_cv_false_alarms": 0.0185
+    },
+    {
+      "start": 0.9,
+      "max_points": 40,
+      "val_f1": 0.8163,
+      "val_false_alarms": 0.0063,
+      "val_bank_false_alarms": 0.0,
+      "hindi_cv_f1": 0.8628,
+      "hindi_cv_false_alarms": 0.0185
+    }
+  ],
+  "fusion_chosen": {
+    "start": 0.3,
+    "max_points": 40,
+    "val_f1": 0.8735,
+    "val_false_alarms": 0.0139,
+    "val_bank_false_alarms": 0.0,
+    "hindi_cv_f1": 0.9011,
+    "hindi_cv_false_alarms": 0.0333
+  },
+  "limits": {
+    "val_false_alarms": 0.015,
+    "val_bank_false_alarms": 0.02,
+    "hindi_cv_false_alarms": 0.05
+  },
+  "largest_gap_to_scikit_learn": 3.2e-05
+}

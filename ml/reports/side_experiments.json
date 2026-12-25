@@ -1,0 +1,35 @@
+{
+  "links": {
+    "test_links": 2701,
+    "rules": {
+      "caught": 0.0542,
+      "false_alarms": 0.0007
+    },
+    "trained_link_model": {
+      "caught": 0.8824,
+      "false_alarms": 0.0704,
+      "pr_auc": 0.9675
+    },
+    "shortcut_check": {
+      "genuine_links_flagged": 0.0704,
+      "same_links_without_www": 0.2601,
+      "their_home_pages": 0.0855
+    }
+  },
+  "jobs": {
+    "adverts": 17880,
+    "fake": 866,
+    "test_adverts": 5144,
+    "on_adverts": {
+      "caught": 0.7131,
+      "false_alarms": 0.0295,
+      "pr_auc": 0.7246,
+      "share_that_is_fake": 0.0461
+    },
+    "on_our_written_indian_job_messages": {
+      "messages": 17,
+      "caught": 0.125,
+      "false_alarms": 0.1111
+    }
+  }
+}

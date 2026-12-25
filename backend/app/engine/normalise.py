@@ -46,10 +46,10 @@ def normalise(original: str) -> NormalisedText:
         elif char.isspace():
             piece = " "
         elif category in ("Cf", "Cc", "Cs", "Co", "Cn"):
-            # Zero-width joiners are normal in Hindi and emoji, so only count the others.
-            if char not in "\u200c\u200d\ufeff" or (
-                index > 0 and original[index - 1].isascii() and original[index - 1].isalpha()
-            ):
+            # Zero-width joiners are normal in Hindi and emoji, and control characters (Cc) come
+            # from badly converted old text, so only count the others.
+            after_latin = index > 0 and original[index - 1].isascii() and original[index - 1].isalpha()
+            if category != "Cc" and (char not in "\u200c\u200d\ufeff" or after_latin):
                 hidden += 1
             continue
         else:

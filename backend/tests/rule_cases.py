@@ -36,8 +36,9 @@ RULE_CASES: dict[str, tuple[list[str], list[str]]] = {
         ["The policy document is attached", "I am at the customer meeting", "Bro send 200 for lunch"],
     ),
     "stay_on_call": (
-        ["Stay on the video call until we finish", "Do not tell anyone about this case", "Kisi ko mat batana", "वीडियो कॉल पर बने रहें"],
-        ["Do not tell anyone your OTP", "I will be on a call till 5", "Stay home, it is raining", "Never disclose your PIN to anyone"],
+        ["Stay on the video call until we finish", "Do not tell anyone about this case", "Keep this matter strictly confidential", "Kisi ko mat batana", "वीडियो कॉल पर बने रहें"],
+        ["Do not tell anyone your OTP", "I will be on a call till 5", "Stay home, it is raining", "Never disclose your PIN to anyone", "Please don't tell this code to anyone",
+         "Your verification code is 552018. Please keep it confidential."],
     ),
     "advance_fee": (
         ["Pay Rs 1499 refundable registration fee", "Processing fee of Rs 999 required for your loan", "Registration ke liye 500 rupaye jama karein",
@@ -108,8 +109,9 @@ RULE_CASES: dict[str, tuple[list[str], list[str]]] = {
         ["Mail me at ravi.k@gmail.com", "Write to careers@infosys.com", "My new email is on yahoo now"],
     ),
     "unexpected_prize": (
-        ["You have won Rs 25 lakh in KBC lucky draw", "Claim your free gift now", "Aapne 5 lakh ka inaam jeeta hai", "आपकी लॉटरी लगी है"],
-        ["India won the match", "Who won the toss?", "Congratulations on your new job"],
+        ["You have won Rs 25 lakh in KBC lucky draw", "Claim your free gift now", "Aapne 5 lakh ka inaam jeeta hai", "आपकी लॉटरी लगी है",
+         "Your mobile number has been awarded £1,900,000", "You took second place in our draw"],
+        ["India won the match", "Who won the toss?", "Congratulations on your new job", "She took second place in the race"],
     ),
     "unexpected_refund": (
         ["Your refund is pending, click the link to claim", "Fill the form to receive your cashback", "रिफंड पाने के लिए लिंक पर क्लिक करें"],

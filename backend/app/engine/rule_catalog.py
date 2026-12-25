@@ -31,6 +31,8 @@ class Rule:
     respects_negation: bool = True
     # Skip a match when this pattern is found in the same sentence.
     unless: str | None = None
+    # Skip the whole rule when this pattern is found anywhere in the message.
+    quiet_when: str | None = None
 
     @property
     def languages(self) -> tuple[str, ...]:
@@ -48,13 +50,19 @@ OTP = r"(?:o[\s.\-]?t[\s.\-]?p\b|one[ -]time (?:password|code)|verification code
 PIN = r"(?:(?:upi|atm|m|card|debit card)[ -]?pin\b|\bpin\b(?! ?code)|यूपीआई पिन|पिन(?! कोड))"
 SECRET = (
     rf"(?:{OTP}|{PIN}|\bcvv\b|\bpassword|\bpasscode|card (?:number|details|no\b)|"
-    r"(?:net ?banking|bank(?:ing)?|account) (?:password|login|details|credentials)|कार्ड (?:नंबर|डिटेल)|सीवीवी|पासवर्ड)"
+    r"(?:net ?banking|bank(?:ing)?|account) (?:password|login|credentials)|net ?banking details|कार्ड (?:नंबर|डिटेल)|सीवीवी|पासवर्ड)"
 )
 MONEY = r"(?:(?:rs\.? ?|inr ?|₹ ?)\d[\d,]*|\d[\d,]*(?:\.\d+)? ?(?:/-|rs\b|rupees|rupaye|lakhs?|k\b|रुपये|रुपए|लाख)|\b\d{3,7}\b)"
 FEE_KIND = (
     r"(?:registration|processing|training|security|refundable|onboarding|joining|application|verification|"
     r"enrol?lment|documentation|courier|customs?|clearance|insurance|gst|activation|laptop|id card|"
     r"advance|token|file|release|handling|re-?delivery|stamp duty|certificate|internship|admission|interview)"
+)
+# "Please visit your branch with your documents" is how a genuine bank asks for KYC. It only
+# counts when the message gives no link and no phone number of its own.
+BRANCH_VISIT = (
+    r"(?s)\A(?!.*(?:https?:|www\.|\bclick here|(?<!\d)[6-9](?:[\s-]?\d){9}))"
+    r".*(?:\b(?:visit|nearest|home|nazdeeki|najdiki|nazdiki)\b.{0,40}\b(?:branch|store)\b|शाखा (?:में|जा)|नजदीकी.{0,30}(?:शाखा|स्टोर))"
 )
 PAY = r"(?:\bpay\b|\bdeposit\b|\btransfer\b|\bsend\b|\bremit\b|\bsubmit\b)"
 
@@ -77,6 +85,7 @@ TEXT_RULES: tuple[Rule, ...] = (
                 rf"\breply\b~(?:with|your)~{SECRET}",
                 rf"\b(?:need|require|want)\b(?: your| the)~{{20}}{OTP}",
                 rf"\bwhat(?:'s| is) (?:the|your) {OTP}",
+                r"\bsent\b[^\n]{0,40}\b(?:code|otp)\b[^\n]{0,30}\b(?:mistake|error|accident|mistakenly|accidentally)\b[^\n]{0,80}\b(?:send|share|pass|transfer|forward|give|tell)\b",
             ),
             "hinglish": (
                 rf"{SECRET}~{{25}}\b(?:bata\w*|bhej\w*|share kar\w*|send kar\w*|de do|dijiye|dedo|dena hoga|forward kar\w*)\b",
@@ -87,7 +96,7 @@ TEXT_RULES: tuple[Rule, ...] = (
             ),
         },
         # Drivers and delivery staff really do ask for a delivery OTP. Advice about fraudsters is not a request.
-        unless=r"fraudster|scammer|beware|savdhan|सावधान|धोखेबाज|(?:delivery|captain|driver|rider|ride|trip|pickup)(?!.*(?:cancel|refund|block|kyc))|customer care number",
+        unless=r"fraudster|report (?:scam|fraud|spam)|scammer|beware|savdhan|सावधान|धोखेबाज|(?:delivery|captain|driver|rider|ride|trip|pickup)(?!.*(?:cancel|refund|block|kyc))|customer care number",
     ),
     Rule(
         id="pin_to_receive",
@@ -131,12 +140,16 @@ TEXT_RULES: tuple[Rule, ...] = (
         patterns={
             "english": (
                 r"\b(?:enter|submit|fill|update|verify|confirm|link|upload|complete)\b~{25}\b(?:pan(?: ?card| no| number| details)?\b|aadh?aa?r|card (?:details|number)|bank (?:details|account)|net ?banking|account (?:details|information)|login details|billing (?:details|information)|payment (?:details|method|information))",
+                # Friends and employers ask for this too, so it is not treated like an OTP.
+                r"\b(?:share|send|give|provide)\b~{25}\b(?:bank|account) (?:details|information)\b",
             ),
             "hinglish": (
                 r"\b(?:pan(?: ?card)?|aadh?aa?r|bank details|card details)\b~{25}\b(?:update|link|verify|submit) (?:kar\w*|kijiye)",
             ),
             "hindi": (r"(?:पैन|आधार|\bpan\b|\baadhaar\b|बैंक)~{25}(?:अपडेट|लिंक|सत्यापित|जमा) कर",),
         },
+        quiet_when=BRANCH_VISIT,
+        unless=r"report (?:scam|fraud|spam)",
     ),
     # ---------------------------------------------------------------- bank account
     Rule(
@@ -160,7 +173,8 @@ TEXT_RULES: tuple[Rule, ...] = (
             ),
             "hindi": (r"(?:केवाईसी|\bkyc\b)~{30}(?:समाप्त|खत्म|अपडेट|पूरा कर|अधूर|लंबित|एक्सपायर)",),
         },
-        unless=r"successfully|has been (?:updated|completed|verified)|thank you for (?:completing|updating)|home branch|nearest branch|visit (?:your |the )?branch|सफलतापूर्वक",
+        unless=r"successfully|has been (?:updated|completed|verified)|thank you for (?:completing|updating)|सफलतापूर्वक",
+        quiet_when=BRANCH_VISIT,
     ),
     Rule(
         id="account_block_threat",
@@ -186,6 +200,7 @@ TEXT_RULES: tuple[Rule, ...] = (
         },
         # "as requested by you" is how a bank confirms something the customer did.
         unless=r"as (?:per your|requested)|your request|on your request|if not (?:done by )?you|not you\b|successfully|to block (?:your |the )?card",
+        quiet_when=BRANCH_VISIT,
     ),
     # ---------------------------------------------------------------- authority
     Rule(
@@ -212,7 +227,7 @@ TEXT_RULES: tuple[Rule, ...] = (
                 r"गिरफ्तार|डिजिटल अरेस्ट|कानूनी कार्रवाई|कानूनी कार्यवाही|जेल (?:जाना|हो|भेज)|वारंट|(?:एफआईआर|मुकदमा|केस) दर्ज|मनी लॉन्ड्रिंग",
             ),
         },
-        unless=r"\bno such thing|there is no digital arrest|does not exist|कोई प्रावधान नहीं|awareness",
+        unless=r"\bno such thing|nothing called|there is no digital arrest|does not exist|कोई प्रावधान नहीं|awareness",
     ),
     Rule(
         id="authority_claim",
@@ -257,7 +272,8 @@ TEXT_RULES: tuple[Rule, ...] = (
                 r"\b(?:stay|remain|keep|continue)\b~{15}\b(?:on|in)\b~{12}\b(?:video ?call|call|skype|zoom|line|camera)\b",
                 r"\b(?:do not|don't|dont|never) (?:disconnect|hang up|cut)\b~{20}\bcall\b",
                 r"\b(?:do not|don't|dont|never) (?:tell|inform|discuss|talk|speak|mention|disclose)\b~{25}\b(?:any ?(?:one|body)|family|parents|friends|police|wife|husband|bank)\b",
-                r"\bkeep (?:this|it) (?:a )?(?:secret|confidential|between us)\b",
+                r"\bkeep (?:this|it) (?:a )?(?:secret|between us)\b",
+                r"\bkeep (?:this|the) (?:matter|case|call|conversation|investigation)\b~{10}\b(?:confidential|secret|private)\b",
             ),
             "hinglish": (
                 r"\b(?:kisi ko|ghar ?walo\w* ko|family ko|police ko)\b~{20}\b(?:mat|na|nahi) (?:bata\w*|bol\w*|kehna)",
@@ -269,7 +285,8 @@ TEXT_RULES: tuple[Rule, ...] = (
         },
         respects_negation=False,
         # "Do not disclose your OTP to anyone" is good advice, not secrecy.
-        unless=rf"{OTP}|{PIN}|\bcvv\b|password|otp",
+        # The advice is often its own sentence: "OTP is 481920. Do not tell anyone."
+        quiet_when=rf"{OTP}|{PIN}|\bcvv\b|password|\bcode\b",
     ),
     # ---------------------------------------------------------------- money requests
     Rule(
@@ -291,7 +308,7 @@ TEXT_RULES: tuple[Rule, ...] = (
                 r"\bfees? of~{12}\d+~{25}\b(?:refundable|to (?:confirm|release|claim|start))",
             ),
             "hinglish": (
-                r"\b(?:registration|processing|training|security|joining|file|advance|courier|gst)\b~{15}\b(?:fees?|charge|amount|paise|deposit)?\b~{25}\b(?:jama|bhej\w*|dena hoga|de do|dijiye|pay kar\w*|bhar\w*|transfer kar\w*)",
+                r"\b(?:registration|processing|training|security|joining|file|advance|courier|gst)\b~{15}\b(?:fees?|charge\w*|amount|paise|rupaye|deposit)\b~{25}\b(?:jama|bhej\w*|dena hoga|de do|dijiye|pay kar\w*|bhar\w*|transfer kar\w*)",
                 r"\bfees?\b~{20}\b(?:jama kar\w*|dena hoga|deni hogi|bhej\w*|bhar\w*)",
             ),
             "hindi": (
@@ -397,6 +414,7 @@ TEXT_RULES: tuple[Rule, ...] = (
             ),
         },
         respects_negation=False,
+        unless=r"\b(?:pahu?n?ch|poho?n?ch|pohoch)\w*|\breached\b",
     ),
     # ---------------------------------------------------------------- bills
     Rule(
@@ -504,7 +522,7 @@ TEXT_RULES: tuple[Rule, ...] = (
                 r"(?:गारंटी|पक्का|रोज|रोजाना|प्रतिदिन)~{20}(?:मुनाफा|रिटर्न|लाभ)|(?:पैसा|पैसे|रकम|निवेश)~{15}(?:दोगुना|डबल|दुगना)",
             ),
         },
-        unless=r"fixed deposit|\bfd\b|per annum|\bp\.?a\b",
+        unless=r"fixed deposit|\bfd\b|per annum|\bdata\b|\bbattery\b|\bp\.?a\b",
     ),
     Rule(
         id="pay_for_tasks",
@@ -591,7 +609,10 @@ TEXT_RULES: tuple[Rule, ...] = (
             "hinglish": (
                 r"\b(?:is|iss|niche|neeche|diye gaye)\b~{12}\bnumber\b~{12}\b(?:par|pe|call|sampark)",
             ),
-            "hindi": (r"(?:इस|दिए गए|नीचे)~{12}(?:नंबर|नम्बर)~{15}(?:पर|कॉल|संपर्क)",),
+            "hindi": (
+                r"(?:इस|दिए गए|नीचे)~{12}(?:नंबर|नम्बर)~{15}(?:पर|कॉल|संपर्क)",
+                r"(?:संपर्क|सम्पर्क|कॉल|फोन) कर[^\n]{0,15}[6-9]\d{4}[ -]?\d{5}",
+            ),
         },
         unless=r"back of (?:your|the) card|not you|not done by you|if not you",
     ),
@@ -618,6 +639,7 @@ TEXT_RULES: tuple[Rule, ...] = (
             "hindi": (r"बिना (?:किसी )?(?:इंटरव्यू|परीक्षा|साक्षात्कार)|सीधी (?:नौकरी|भर्ती|जॉइनिंग)",),
         },
         respects_negation=False,
+        quiet_when=r"\bwalk[ -]?in\b",
     ),
     Rule(
         id="job_offer",
@@ -680,6 +702,8 @@ TEXT_RULES: tuple[Rule, ...] = (
                 r"\b(?:you(?:'ve| have|r (?:number|mobile|sim|whatsapp))?|u) ~{20}\b(?:won|win|selected (?:for|in|as)~{15}(?:prize|lottery|draw|winner|reward)|been chosen)\b~{45}(?:prize|lottery|lakh|crore|rs|₹|£|\$|car|iphone|cash|reward|gift|draw|voucher|award)",
                 r"\b(?:lucky (?:draw|winner)|lottery|jackpot|kbc)\b~{40}\b(?:won|winner|win|prize|claim|selected|lakhs?|crores?)\b",
                 r"\b(?:claim|collect|redeem)\b~{20}\b(?:prize|reward|gift|winnings|cash ?back|free gift|award)\b",
+                r"\b(?:been|were|was) (?:awarded?|picked|chosen as)\b~{30}(?:prize|draw|winner|giveaway|£|\$|₹|\brs\b|lakh)",
+                r"\b(?:first|second|third|1st|2nd|3rd) (?:place|prize) in (?:our|the) (?:lucky )?draw\b",
             ),
             "hinglish": (
                 r"\b(?:lottery|inaam|inam|lucky draw|kbc|prize)\b~{35}\b(?:jeet\w*|jita|lagi|laga|mila|nikla|nikli)\b",

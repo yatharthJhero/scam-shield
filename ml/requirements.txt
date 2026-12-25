@@ -1,0 +1,7 @@
+# Needed only to train and evaluate. The live API does not use these.
+-r ../backend/requirements.txt
+scikit-learn==1.10.0
+scipy==1.18.1
+numpy==2.5.5
+pyarrow==27.0.0
+matplotlib

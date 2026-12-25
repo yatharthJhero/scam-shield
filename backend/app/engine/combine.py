@@ -1,8 +1,10 @@
-"""Step 7: turn signals (and later the model's opinion) into one risk level.
+"""Step 7: turn signals (the rules' and the model's) into one risk level.
 
-    rule_score = sum over groups of min(sum of weights in the group, group cap)
-    score      = rule_score + model adjustment
+    score = sum over groups of min(sum of weights in the group, group cap)
     level      = the higher of level(score) and any floor set by a very strong sign
+
+The model's opinion is a signal in its own group. Its cap keeps "model + one weak sign" below
+the High threshold, so High always needs real evidence from the rules.
 
 See docs/DECISIONS.md for why it is built this way.
 """
@@ -19,7 +21,7 @@ SUSPICIOUS_THRESHOLD = 25
 GROUP_CAPS = {
     "secret": 75, "account_claim": 22, "threat": 40, "authority": 14, "secrecy": 26, "money": 48,
     "impersonation": 28, "urgency": 9, "app": 45, "returns": 48, "contact": 14, "job": 32, "lure": 34,
-    "url": 54, "url_minor": 16, "upi": 26, "disguise": 18, "combo": 41,
+    "url": 54, "url_minor": 16, "upi": 26, "disguise": 18, "combo": 41, "model": 40,
 }  # fmt: skip
 _ORDER = {
     RiskLevel.NOT_ENOUGH_INFO: 0, RiskLevel.NO_STRONG_SIGNS: 1, RiskLevel.SUSPICIOUS: 2, RiskLevel.HIGH: 3,
@@ -52,7 +54,7 @@ def find_combinations(signals: list[Signal]) -> list[Signal]:
     return combos
 
 
-def rule_score(signals: list[Signal]) -> int:
+def total_score(signals: list[Signal]) -> int:
     per_group: dict[str, int] = defaultdict(int)
     for signal in signals:
         per_group[signal.group] += signal.weight
@@ -82,8 +84,8 @@ def level_for(score: int) -> RiskLevel:
 def combine(found: list[Signal], enough_text: bool = True) -> Verdict:
     signals = keep_meaningful(found)
     signals = signals + find_combinations(signals)
-    base = rule_score(signals)
-    level = level_for(base)
+    total = total_score(signals)
+    level = level_for(total)
     for signal in signals:
         if signal.floor is not None and _ORDER[signal.floor] > _ORDER[level]:
             level = signal.floor
@@ -91,4 +93,4 @@ def combine(found: list[Signal], enough_text: bool = True) -> Verdict:
         level = RiskLevel.NOT_ENOUGH_INFO
     warned = level in (RiskLevel.HIGH, RiskLevel.SUSPICIOUS)
     ordered = tuple(sorted(signals, key=lambda s: -s.weight))
-    return Verdict(level, pick_type(signals) if warned else None, base, base, ordered)
+    return Verdict(level, pick_type(signals) if warned else None, total, ordered)

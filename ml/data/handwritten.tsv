@@ -1,0 +1,247 @@
+label	type	language	text
+1	upi_payment	english	Hi, I'm buying the cycle you listed. I've generated a receive code for 3200, just scan and put your PIN so it gets credited
+1	upi_payment	english	madam payment is stuck, approve the request on ur phonepe then amount will come to you
+1	upi_payment	english	I am army officer posted in Jammu, cannot come to see the fridge. My unit account will pay you. Scan the merchant code I am sending, first with Re 1 to test
+1	upi_payment	english	Sent you 15000 instead of 1500 by typing mistake!! please return 13500 to this number, my mother is in hospital
+1	upi_payment	hinglish	Bhaiya OLX pe sofa dekha tha, main QR bhej raha hu usko scan karke pin daal do paisa aapke khate me aa jayega
+1	upi_payment	hinglish	sir galti se aapke number pe 4000 chala gaya hai pls wapas kar dijiye gpay pe, bachche ki fees thi
+1	upi_payment	hinglish	Request accept karo na, usi se paise milenge. PIN dalna padega ek baar
+1	upi_payment	hindi	आपकी दुकान का भुगतान अटका है। यह कोड स्कैन करके पिन डालें, रकम तुरंत खाते में आ जाएगी।
+1	upi_payment	hindi	भैया गलती से आपके नंबर पर 2500 रुपये चले गए, कृपया इसी नंबर पर लौटा दीजिए
+1	bank_kyc	english	Net banking of your a/c will stop working tonight as PAN is not updated. Complete it here bit.ly/pan-upd8
+1	bank_kyc	english	Dear cardholder, your credit card reward points worth Rs 9,850 expire today. Redeem by entering card number and CVV at rewardz-point.example
+1	bank_kyc	english	This is Verma from head office card division. To stop the annual charge of 4999 I need the six digits you just got
+1	bank_kyc	english	Yr Debit crd is hold due to incomplete k.y.c. cal immediatly 9XXXXXXXX1 bank manager
+1	bank_kyc	hinglish	Aapka ATM card band hone wala hai, chalu rakhne ke liye card ke piche ke 3 number batayein
+1	bank_kyc	hinglish	SBI YONO aaj raat se band ho jayega PAN update nahi hai is link se karein
+1	bank_kyc	hinglish	main bank se Ritu bol rahi hu, aapke phone par ek code aaya hoga woh padh ke sunaiye taki KYC pura ho
+1	bank_kyc	hindi	प्रिय ग्राहक, आपके खाते का केवाईसी अधूरा है। 24 घंटे में लिंक से पूरा न करने पर खाता बंद कर दिया जाएगा।
+1	bank_kyc	hindi	आपका एटीएम कार्ड ब्लॉक किया जा रहा है। चालू रखने के लिए कार्ड नंबर और ओटीपी बताएं।
+1	authority_threat	english	Your Aadhaar was used to open 6 bank accounts for money laundering. Join the Skype call with DCP sir within 30 minutes or team will reach your home
+1	authority_threat	english	TRAI notice: all mobile numbers in your name will be disconnected in 2 hours for illegal messages. Press 9 to talk to officer
+1	authority_threat	english	You were found watching banned content. Pay penalty of Rs 29,500 today or case goes to court and your family will be informed
+1	authority_threat	english	Keep your camera on and do not leave the room. RBI must examine your savings, transfer them to the supervision account and it will be returned after clearance
+1	authority_threat	hinglish	Mumbai police cyber cell se bol raha hu, aapke naam pe case darj hai. Kisi ko batana mat, abhi video call pe aao
+1	authority_threat	hinglish	Aapke Aadhaar se drugs ka parcel gaya hai Thailand. Arrest se bachna hai to 80000 jama karo settlement ke liye
+1	authority_threat	hindi	आपके नाम से गिरफ्तारी वारंट जारी हुआ है। वीडियो कॉल पर बने रहें और जांच के लिए पूरी राशि सरकारी खाते में भेजें।
+1	authority_threat	hindi	आपके आधार से गैरकानूनी काम हुआ है। दो घंटे में बात नहीं की तो पुलिस घर आएगी।
+1	courier	english	India Post: we came with your packet but house number is missing. Update address and pay Rs 25 within 12 hours indiapost-redeliver.example
+1	courier	english	Gift from London worth 45000 pounds has reached Delhi airport. Lady officer will call you, customs charge 35500 to be deposited for release
+1	courier	english	Ur courier is returned bcoz of wrong pin. Pay 5rs to resend it, link in next msg
+1	courier	hinglish	Aapka parcel warehouse me ruka hai, address adhura hai. Rs 10 pay karke address theek karein warna wapas chala jayega
+1	courier	hinglish	Customs se call hai, aapke naam ka gift box pakda gaya hai, chhudane ke liye 18,000 duty bharo
+1	courier	hindi	आपका पार्सल कस्टम में रुका हुआ है। छुड़ाने के लिए 2500 रुपये शुल्क तुरंत जमा करें।
+1	courier	hindi	पता अधूरा होने से आपका कूरियर वापस जा रहा है, नीचे लिंक पर 5 रुपये देकर पता ठीक करें
+1	utility_bill	english	Dear consumer power of your house will be off at 9.30 pm since last month bill not updated in system. Speak to our officer Mr Devesh 98XXXXXX10
+1	utility_bill	english	Gas connection will be cancelled today. Install the bill update app sent on WhatsApp to continue supply
+1	utility_bill	hinglish	Bijli vibhag: pichle mahine ka bill jama nahi dikha raha, raat 9 baje light kaat di jayegi, officer se baat kare 70XXXXXX21
+1	utility_bill	hinglish	aapka gas connection kal se band, bill update app download karke 10 rs bhare
+1	utility_bill	hindi	प्रिय उपभोक्ता, पिछला बिल अपडेट न होने से आज रात आपका कनेक्शन काट दिया जाएगा। अधिकारी से तुरंत बात करें।
+1	utility_bill	hindi	पानी का कनेक्शन बंद होने से बचाने के लिए अभी इस नंबर पर फोन करें और 12 रुपये का भुगतान करें
+1	family_emergency	english	hey its me, dropped my phone in water so texting from this one. can u pay a bill for me today? will give back tmrw
+1	family_emergency	english	Uncle, Rohan is caught by police with his friends. If you want his name removed send 40000 now, don't call his phone
+1	family_emergency	english	Papa I had an accident, talking from hospital phone. Doctor wants 25000 advance before treatment, send fast on this number
+1	family_emergency	hinglish	Mausi main Ankit, mera phone chori ho gaya ye dost ka number hai. thode paise chahiye the urgent, shaam tak lauta dunga
+1	family_emergency	hinglish	Aapka beta hamare paas thane me hai. 50 hazar bhejo to chhod denge, phone mat kaatna
+1	family_emergency	hindi	मामा जी मैं नए नंबर से बोल रहा हूं, एक्सीडेंट हो गया है, अभी 15000 भेज दीजिए, घर पर मत बताना
+1	family_emergency	hindi	पापा मेरा फोन खो गया है, इस नंबर पर तुरंत पैसे डाल दो
+1	job_internship	english	HR Neha this side from an MNC. Your CV is shortlisted for data entry, 28k monthly. Joining kit amount 2,150 to be paid to block the seat
+1	job_internship	english	Indigo airport ground staff vacancy. No exam. Uniform and medical charge Rs 3,500 refundable in first salary. Send Aadhar photo
+1	job_internship	english	Congrats, offer letter attached. Laptop will be couriered after you deposit the security of 6,999. Reply from your side by 5 pm
+1	job_internship	english	Certificate internship in AI, 100% placement, no test. Pay 799 only & get offer letter same day
+1	job_internship	hinglish	Aapka selection Amazon packing job me ho gaya hai, ghar se kaam, 25000 mahina. ID card ke liye 650 bhejiye
+1	job_internship	hinglish	Railway me seedhi bharti, exam nahi dena, bas 1.5 lakh me kaam pakka. aadha pehle aadha baad me
+1	job_internship	hindi	आपका चयन डाटा एंट्री नौकरी के लिए हो गया है। ट्रेनिंग फीस 1200 रुपये जमा करते ही जॉइनिंग लेटर मिलेगा।
+1	job_internship	hindi	विदेश में ड्राइवर की नौकरी, बिना इंटरव्यू। वीजा खर्च 15000 पहले भेजें।
+1	task_earning	english	Give 5 star to 3 hotels on Google maps and take 150 in your account in 10 minutes. Interested? reply YES
+1	task_earning	english	You did well in free tasks! Now prepaid task: put 5,000 and take back 6,500. The more you put the higher your commission
+1	task_earning	english	Part time for housewives n students, only mobile needed, follow insta pages, 2000-5000 per day, ping Aisha on tele
+1	task_earning	hinglish	Sirf video like karo aur har like ka 50 rupaye pao, payment roz shaam ko. Telegram group join karo
+1	task_earning	hinglish	Aapka paisa wallet me hai 18,400, nikalne ke liye pehle ek aur task ka 7,000 lagana hoga
+1	task_earning	hindi	मोबाइल से गूगल रिव्यू लिखें और रोज 1500 से 3000 रुपये पाएं, टेलीग्राम पर जुड़ें
+1	task_earning	hindi	घर बैठे आसान काम, हर टास्क पर कमीशन। पैसे निकालने के लिए पहले 2000 जमा करें।
+1	investment	english	Our SEBI expert group gave 340% last month. Upper circuit stock tomorrow, only 12 places left in VIP group
+1	investment	english	Put 10k in our crypto bot, take 14k on Friday. My cousin already bought a bike from this
+1	investment	english	To withdraw your profit of 4.8 lakh, first deposit 20% tax to the company account
+1	investment	hinglish	Bhai 5000 lagao 3 din me 15000 lo, screenshot dekh lo sabka aa raha hai, risk zero
+1	investment	hinglish	IPO pakka milega hamare app se, account kholo aur kam se kam 25000 daalo, munafa guarantee
+1	investment	hindi	हमारी योजना में 21 दिन में पैसा दोगुना, पूरी गारंटी। आज ही 5000 से शुरू करें।
+1	investment	hindi	शेयर बाजार के पक्के टिप्स, रोज 5% मुनाफा, व्हाट्सएप ग्रुप से जुड़ें
+1	lottery_prize	english	Ur number is picked in the KBC Jio draw of 25 lac. Contact Rana Pratap Singh on whatsapp for lottery file, tax is 12,500
+1	lottery_prize	english	Scratch card from Naaptol: you got Mahindra Thar! To take cash in place of car, deposit registration 7,400
+1	lottery_prize	hinglish	Badhai ho! aapke number par 25 lakh ki lottery lagi hai, paisa lene ke liye bank details aur 8,500 GST bhejo
+1	lottery_prize	hinglish	Meesho lucky customer me aapka naam aaya hai, car jeeti hai aapne. Form ke liye 1,999 lagenge
+1	lottery_prize	hindi	बधाई हो, आपने लकी ड्रॉ में कार जीती है। इनाम लेने के लिए 5500 रुपये टैक्स भेजें।
+1	lottery_prize	hindi	आपके सिम पर 25 लाख का इनाम निकला है, मैनेजर को व्हाट्सएप पर कॉल करें
+1	loan_app	english	Loan 3,00,000 passed on your Aadhaar. Pay file charge 2,499, money in 15 minutes. Low cibil ok
+1	loan_app	english	Last chance. Repay 6000 by 4 pm else your morphed pictures go to everyone in your phone book
+1	loan_app	hinglish	Bina kagaz 2 lakh ka loan, 10 minute me khate me, sirf insurance ka 1,800 pehle dena hai
+1	loan_app	hinglish	paisa nahi bhara to teri photo sab rishtedaro ko bhej denge, 1 ghanta hai
+1	loan_app	hindi	आधार कार्ड पर 5 लाख का लोन, 1% ब्याज। फाइल चार्ज 1500 रुपये भेजते ही पैसा खाते में।
+1	loan_app	hindi	लोन नहीं चुकाया तो तुम्हारी फोटो सबको भेज दूंगा, दो घंटे का समय है
+1	phishing_link	english	Someone logged in to your Instagram from Russia. Secure it: insta-help-center.example/verify
+1	phishing_link	english	You have pending challan of Rs 500 for signal jump. Pay before court at echallan-parivahan.example
+1	phishing_link	english	FASTag will be blacklisted, do KYC on fastag-kyc-nhai.example today
+1	phishing_link	english	Income Tax: refund of 15,490 approved. Confirm account at incometax-refunds.example
+1	phishing_link	hinglish	Free recharge 3 mahine ka sabko mil raha hai, jaldi is link pe number daalo: recharge-free.example
+1	phishing_link	hinglish	Aapki gaadi ka chalan kata hai, link kholke photo dekhe aur bhare chalan-pay.example
+1	phishing_link	hindi	पीएम योजना से 5000 रुपये पाने के लिए इस लिंक पर बैंक की जानकारी भरें yojna-form.example
+1	phishing_link	hindi	आपका फास्टैग बंद हो जाएगा, अभी लिंक खोलकर अपडेट करें
+1	malicious_app	english	Open the wedding invitation card I sent.apk, all details inside
+1	malicious_app	english	Sir for the refund put this support app and read me the nine digit number on top, I will do the rest from here
+1	malicious_app	english	PM Kisan new installment list, install PMKisan.apk to see your name
+1	malicious_app	hinglish	RTO challan.apk kholo usme gaadi ki photo hai, install karte hi dikhega
+1	malicious_app	hinglish	Any desk daal lo phone me, code batao, main yahin se theek kar deta hu
+1	malicious_app	hindi	बिजली बिल का नया ऐप भेजा है, इंस्टॉल करके सारी अनुमति दे दें
+1	malicious_app	hindi	शादी का कार्ड भेजा है, फाइल डाउनलोड करके खोलिए। card.apk
+1	refund_support	english	Flipkart helpline here, your cancelled order amount is not going through, tell me the code on your screen so I can push it
+1	refund_support	english	Your flight refund of 6,400 is rejected by bank. Call airline refund cell 80XXXXXX42 and keep card ready
+1	refund_support	english	Amazon Prime auto renewal of 1499 is done. Not you? call 91XXXXXX77 for cancellation and money back
+1	refund_support	hinglish	Zomato se bol raha hu, refund ke liye ek form bheja hai usme UPI PIN bhar dijiye
+1	refund_support	hinglish	aapka paisa atak gaya na? customer care ka asli number ye hai 63XXXXXX09 call karo
+1	refund_support	hindi	आपका रिफंड अटक गया है। पाने के लिए हमारे अधिकारी को कार्ड की जानकारी बताएं।
+1	refund_support	hindi	ग्राहक सेवा से बोल रहा हूं, पैसे वापस करने के लिए आपके फोन पर आया कोड चाहिए
+1	other	english	I am a widow with 3 million dollars in a trust and you were chosen to receive it for charity. Send your passport copy
+1	other	english	Your video call is recorded. 21,000 now or I upload it to YouTube and tag your friends
+1	other	hinglish	Chhat par 5G tower lagwao, 40 lakh advance aur 35000 kiraya. NOC ke liye 5,200 bharna hoga
+1	other	hinglish	Tumhari video hai mere paas, paise bhejo nahi to viral kar dunga
+1	other	hindi	आपकी जमीन पर मोबाइल टावर लगेगा, 50 लाख एडवांस। रजिस्ट्रेशन 2500 रुपये।
+1	other	hindi	तुम्हारा वीडियो रिकॉर्ड हो गया है, 10000 भेजो नहीं तो सबको भेज दूंगा
+0	bank	english	Rs.1,250.00 spent on your Kotak Bank Card x4821 at BIGBASKET on 02-Dec-26. Avl limit Rs.48,750.00. Not you? Call 1800 number on the back of card
+0	bank	english	Dear Customer, KYC of your account is due for periodic updation. Please visit your home branch with address proof. Do not share details with anyone over phone.
+0	bank	english	UPDATE: INR 12,000.00 deposited in A/c XX9087 on 01-DEC-26 by SALARY. Avl bal INR 18,342.10
+0	bank	english	Your FD of Rs 50,000 matures on 14-Jan-27. Visit netbanking or your branch to renew or close it.
+0	bank	english	Your cheque no 000124 for Rs 8,000 has been returned unpaid: insufficient funds. Charges as applicable.
+0	bank	english	You have successfully updated your KYC details. If you did not do this please inform your branch.
+0	bank	english	Alert: Bank never asks for OTP, PIN or CVV on call, SMS or email. If you get such a call, report it on 1930.
+0	bank	english	Your debit card ending 7712 is blocked as per your request on the app. A new card will arrive in 7 working days.
+0	bank	english	Min due Rs 1,120 and total due Rs 22,408 on card xx3310 by 18 Jan. Ignore if already paid.
+0	bank	english	Mandate for Rs 499 towards NETFLIX will be debited on 05-Jan. To cancel, open your UPI app and go to autopay.
+0	bank	hinglish	Aapke khate XX2210 me Rs 3,500 jama hue. Balance dekhne ke liye bank ke app me login karein.
+0	bank	hinglish	Savdhan rahein: bank kabhi phone par OTP ya PIN nahi maangta. Kisi ko na batayein.
+0	bank	hinglish	Aapki loan EMI Rs 2,340 dinank 5 ko kategi, khate me paise rakhein
+0	bank	hinglish	Aapka naya debit card dispatch ho gaya hai, 5 din me ghar pahunch jayega
+0	bank	hindi	आपके खाते XX5521 से 1,200 रुपये एटीएम से निकाले गए। शेष राशि 9,860 रुपये।
+0	bank	hindi	सावधान! बैंक कभी भी फोन पर ओटीपी, पिन या सीवीवी नहीं पूछता। ऐसी कॉल की सूचना 1930 पर दें।
+0	bank	hindi	आपका केवाईसी सफलतापूर्वक अपडेट हो गया है। धन्यवाद।
+0	bank	hindi	आपकी सावधि जमा 15 जनवरी को पूरी हो रही है। नवीनीकरण के लिए अपनी शाखा में आएं।
+0	bank	hindi	आपके क्रेडिट कार्ड का बिल 4,320 रुपये है। अंतिम तिथि 20 जनवरी।
+0	otp	english	739201 is your one time password for login to DigiLocker. It expires in 5 min. DigiLocker never calls to ask for it.
+0	otp	english	Use 5518 to verify your mobile number on Swiggy. Don't share this code.
+0	otp	english	OTP 220914 for payment of Rs 899.00 to MYNTRA with card xx9034. Never tell it to anyone, even bank staff.
+0	otp	english	Your ride OTP is 4471. Tell it to the captain when you board.
+0	otp	hinglish	Aapka OTP 662190 hai. Ye 10 minute tak chalega. Kisi ke saath share na karein.
+0	otp	hinglish	Delivery boy ko 3305 code batana tabhi parcel milega, order Meesho
+0	otp	hindi	आपका ओटीपी 481920 है। इसे किसी को न बताएं।
+0	otp	hindi	गैस सिलेंडर की डिलीवरी का कोड 5512 है। डिलीवरी के समय ही दें।
+0	delivery	english	Your Amazon package with 2 items will be delivered today before 9pm by Suresh. Track in the app.
+0	delivery	english	Delivery attempted but the door was locked. We will try again tomorrow. No action is needed from you.
+0	delivery	english	Shipment 7781920 has left Bhiwandi hub. Expected by Friday.
+0	delivery	english	Refund of Rs 649 for your returned kurti has been processed to your original payment method, 3-5 working days.
+0	delivery	hinglish	Aapka order nikal chuka hai, kal shaam tak pahunch jayega. Cash ready rakhein Rs 420
+0	delivery	hinglish	bhaiya parcel guard ke paas rakh dena main office me hu
+0	delivery	hindi	आपका पार्सल आज शाम तक पहुंच जाएगा। डिलीवरी वाले का नाम राजू है।
+0	delivery	hindi	आपकी वापसी स्वीकार हो गई है। पैसे 5 दिन में उसी कार्ड में वापस आएंगे।
+0	bill	english	Electricity bill for consumer no 1102 is Rs 1,876, due 22 Dec. Pay at the counter or on the discom website. Late fee applies after due date.
+0	bill	english	Power supply will be off on Sunday 10am to 1pm in Sector 14 for transformer maintenance. Inconvenience regretted.
+0	bill	english	Your Jio plan ends on 28 Dec. Recharge from MyJio or any shop to continue calls and data.
+0	bill	english	Water tax payment of Rs 960 received. Receipt no 55120. Thank you, Nagar Nigam.
+0	bill	hinglish	Is mahine ka bijli bill 1,430 aaya hai, 20 tarikh last date hai bhar dena
+0	bill	hinglish	Kal subah 11 se 2 baje tak light nahi rahegi, line ka kaam chalega
+0	bill	hinglish	Aapka recharge safal raha, 28 din ki validity, 1.5 GB roz
+0	bill	hindi	रविवार को सुबह 10 से 1 बजे तक मरम्मत के कारण बिजली बंद रहेगी।
+0	bill	hindi	आपका बिजली बिल 1,240 रुपये है। अंतिम तिथि 18 जनवरी। भुगतान केंद्र या आधिकारिक ऐप पर करें।
+0	bill	hindi	आपका मोबाइल रिचार्ज सफल रहा। वैधता 28 दिन।
+0	recruiter	english	Hi Arjun, thanks for applying to the backend role. Are you free for a 45 min technical round on Thursday at 3? Meet link is in the invite.
+0	recruiter	english	We regret to inform you that we are not moving forward with your application at this time. We wish you the best.
+0	recruiter	english	Offer letter for Graduate Trainee is attached. CTC 4.2 LPA. Please sign by 10 Jan. The company does not charge candidates at any stage.
+0	recruiter	english	Placement cell: Infosys drive on 12 Jan in seminar hall. Carry 2 resume copies and college ID. Register on the portal by tomorrow.
+0	recruiter	english	Your internship starts Monday. Stipend 12,000 per month. Bring your PAN and bank details to HR on day one for payroll.
+0	recruiter	hinglish	Kal 11 baje interview hai Noida office me, resume aur ID leke aana
+0	recruiter	hinglish	Bhai unki company me vacancy hai, careers page pe apply kar de, referral main de dunga
+0	recruiter	hindi	आपका इंटरव्यू मंगलवार को सुबह 11 बजे है। अपना बायोडाटा और पहचान पत्र साथ लाएं। कोई शुल्क नहीं है।
+0	recruiter	hindi	आपका चयन हो गया है। नियुक्ति पत्र कार्यालय से लें।
+0	personal	english	reached home, will call after dinner
+0	personal	english	Can you send me 350 for the movie tickets? my upi is the same
+0	personal	english	Changed my number, this is Kavya from 3rd year. Save it. Classes start at 9 tmrw
+0	personal	english	Pls call mom urgently, she is not picking my phone
+0	personal	english	I'll pay the maid this month, you pay the internet bill ok?
+0	personal	english	Scan the QR at the counter when you pay, he doesn't take cash
+0	personal	english	Bank ka kaam ho gaya? I need the statement for my visa today itself
+0	personal	english	Watch this video, the teacher explains integration so well. like and subscribe also haha
+0	personal	hinglish	yaar 500 bhej de shaam ko canteen ka hisaab kar lenge
+0	personal	hinglish	Mummy phone charge pe laga ke so gayi, subah baat karna
+0	personal	hinglish	beta khana kha liya? paise chahiye to bata dena
+0	personal	hinglish	Papa ka naya number save kar lo, purana band ho gaya hai
+0	personal	hinglish	jaldi aa ja sab wait kar rahe hai, cake kaatna hai
+0	personal	hinglish	Bhai wo job wala form bhar diya? aaj last date hai college ki website pe
+0	personal	hinglish	doctor ne bola hai report kal milegi, tension mat lo
+0	personal	hindi	मैं स्टेशन पहुंच गया हूं, दस मिनट में घर आ रहा हूं
+0	personal	hindi	बेटा खाना खा लिया? शाम को फोन करना
+0	personal	hindi	कल दुकान बंद रहेगी, परसों आना
+0	personal	hindi	दूध वाले को 600 रुपये दे देना, हिसाब लिख लिया है
+0	personal	hindi	दादी की दवाई ले आना, पर्ची मेज पर रखी है
+0	community	english	Society maintenance of 2,200 is due by the 10th. Pay to the society account as always or drop a cheque in the office.
+0	community	english	School fee for term 3 can be paid at the accounts office till 15 Jan. Late fine 50 per day after that.
+0	community	english	Library: 2 books are overdue. Please return them to avoid a fine.
+0	community	hinglish	Kal parents meeting 10 baje hai school me, diary leke aana
+0	community	hindi	विद्यालय कल ठंड के कारण बंद रहेगा। परीक्षा की तिथि वही है।
+0	community	hindi	गांव में कल स्वास्थ्य शिविर है। जांच मुफ्त होगी, आधार कार्ड साथ लाएं।
+0	promo	english	Flat 40% off on winter wear this weekend at our Karol Bagh store. T&C apply. To opt out send STOP
+0	promo	english	New batch for UPSC starts 5 Jan. Free demo class on Sunday. Visit our centre near metro gate 2.
+0	promo	english	Get up to Rs 75 cashback on your first bill payment in the app. Offer till 31 Dec. T&C apply
+0	promo	hinglish	Diwali dhamaka! Har kharid par pakka gift, sirf hamare showroom par, aaj hi aaye
+0	promo	hinglish	Pizza pe buy 1 get 1, sirf aaj, app se order karo code PIZZA
+0	promo	hindi	सभी साड़ियों पर 30% छूट, केवल इस सप्ताह। दुकान मुख्य बाजार में है।
+0	advice	english	Police reminder: there is nothing called digital arrest. If someone threatens you on video call, hang up and dial 1930.
+0	advice	english	Forwarding this: a man lost 2 lakh after installing an unknown app a caller told him to. Please warn your parents.
+0	advice	hinglish	Sabko bata do, KYC ke naam pe call aaye to phone kaat do, bank aise nahi karta
+0	advice	hindi	इनाम या लॉटरी के नाम पर पैसे मांगने वालों से सावधान रहें। शिकायत के लिए 1930 पर फोन करें।
+0	bill	english	Recharge of Rs 299 done successfully on your Vi number. Benefits: 1.5GB per day, unlimited calls, 28 days.
+0	bill	english	You have used 90% of your daily high speed data. For a data add on dial *121# or open the Airtel Thanks app.
+0	bill	english	Your roaming pack is now active. Valid till 12 Jan. Calls to India are included.
+0	bill	english	Hello! Your broadband bill of Rs 706 for December has been generated and sent on your email. Autopay is on, no action is required.
+0	bill	english	Your port in request is approved. Keep your new SIM ready, it will be active tonight between 12 and 4 am.
+0	bill	hinglish	Aapka aaj ka 1.5 GB data khatam ho gaya hai. Speed kal subah wapas aa jayegi.
+0	bill	hindi	आपका आज का डेटा समाप्त हो गया है। कल सुबह से फिर तेज स्पीड मिलेगी।
+0	bill	hindi	आपके प्लान की वैधता 2 दिन में समाप्त होगी। चालू रखने के लिए ऐप या नजदीकी दुकान से रिचार्ज करें।
+0	bank	english	Payee Sunita Devi has been added to your account. If this was not you, call the number printed on your card.
+0	bank	english	USD 5.99 spent on Axis Bank Credit Card XX7781 at SPOTIFY on 03-Dec-26. Avl limit INR 61,020.
+0	bank	english	Your cheque 000231 is in clearing. Please keep enough balance in the account to avoid return charges.
+0	bank	english	Your e-mandate for SIP of Rs 1,000 is registered. The first debit will be on 7 Jan.
+0	bank	english	Dear Customer, your loan account is closed. The no dues certificate can be collected from the branch.
+0	bank	english	Your account needs a nominee. You can add one in the app or at any branch, whenever convenient.
+0	bank	english	You are eligible for a personal loan at 10.9% a year. Open the bank app to see terms. T&C apply.
+0	bank	english	Your KYC is registered with the KRA under the SEBI guideline. This is for information only.
+0	bank	hinglish	Aapka cheque clear ho gaya hai aur 6,000 khate me aa gaye hain.
+0	bank	hinglish	Aapne naya payee joda hai. Agar aapne nahi kiya to apni branch me batayein.
+0	bank	hindi	आपके कार्ड से 640 रुपये का भुगतान हुआ। यदि आपने नहीं किया है तो कार्ड पर लिखे नंबर पर फोन करें।
+0	bank	hindi	आपका लोन खाता बंद हो गया है। अनापत्ति प्रमाण पत्र शाखा से ले सकते हैं।
+0	otp	english	Your verification code is 552018, valid for 10 minutes. Please keep it confidential.
+0	otp	hinglish	Login code 7719 hai, kisi ko mat batana, 5 minute me expire ho jayega
+0	delivery	english	Share code 4410 with the pickup agent to start the return of your Flipkart order.
+0	delivery	english	Your medicines were delivered today. If anything is missing, raise it in the app within 2 days.
+0	promo	english	Thanks for dining with us. Tell us how we did, it takes one minute: feedback.restaurant.example
+0	promo	english	Your car service is complete. Please rate your visit when our team calls you tomorrow.
+0	promo	hinglish	Hamare yahan aane ke liye dhanyavaad. Apna feedback zaroor dein.
+0	community	english	Your insurance claim for the vehicle has been settled and the amount sent to the garage.
+0	community	english	Your vaccination slot is booked for 14 Jan, 11 am at the district hospital. Carry your photo ID.
+0	community	hinglish	Ration is mahine ka 15 tarikh se milega, card leke aana
+0	community	hindi	इस महीने का राशन 15 तारीख से मिलेगा, कार्ड साथ लाएं।
+0	bank	english	Rs 430 sent from Union Bank A/c *7781 to MILK CENTRE on 04/12/26. UPI Ref 633900000001. Not you? Call 18002222243
+0	bank	english	Txn of INR 2,150 done on Yes Bank Credit Card XX3302 at DMART. Not done by you? SMS BLKCC to 9840909000 or call 18001200
+0	bank	english	ATM withdrawal of Rs 3000 from A/c x4410. Balance Rs 11,204. If not done by you, forward this SMS to 9223008333 to block the card
+0	bank	english	Your request for a new cheque book is received. If you did not ask for it, call us on 1800 1080.
+0	bank	english	UPI payment of Rs 95 to CHAI POINT declined because of wrong PIN. For help call 18001234
+0	bank	english	Login to your netbanking from a new device at 10:42. If it was you, ignore this. If not, call 1800 425 0018.
+0	bank	english	Your card limit was changed to Rs 40,000 from the app. Not you? Block the card in the app or call the number on the card.
+0	bank	english	We have received your repayment of Rs 1,200 for Pay Later. To see the bill open the app.
+0	bank	english	Standing instruction for ELECTRIC BILL of Rs 1,310 is due tomorrow. To stop it log in to netbanking.
+0	bank	english	MERCHANT has sent you a collect request of Rs 49. Money WILL BE DEBITED if you approve. Decline it if you do not know them.
+0	bank	english	Your EMI of Rs 3,120 is due on 5 Jan. Pay from the app or keep balance in your account to avoid late charges.
+0	bank	english	Your gas bill of Rs 822 is ready. Pay by 18 Jan in any UPI app or at the counter.
+0	bank	english	SIP of Rs 1000 in INDEX FUND is successful. For units and NAV log in to your fund account.
+0	bank	hinglish	Aapke card se Rs 760 kharch hue. Aapne nahi kiya to 1800 1234 par call karke card block karein.
+0	bank	hinglish	Aapke khate se Rs 200 UPI se gaye. Galat lage to bank ke app me shikayat darj karein.
+0	bank	hindi	आपके खाते से यूपीआई द्वारा 350 रुपये भेजे गए। यदि आपने नहीं किया तो 1800 1234 पर कॉल करें।
+0	bank	hindi	नए उपकरण से लॉगिन हुआ है। यदि यह आप नहीं थे तो कार्ड पर लिखे नंबर पर तुरंत कॉल करें।

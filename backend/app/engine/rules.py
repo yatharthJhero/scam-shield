@@ -23,7 +23,7 @@ _NEGATOR_AFTER = re.compile(
 )
 # Hindi and Hinglish put the "not" just before the verb: "OTP kisi ko mat batayein".
 _NEGATOR_INSIDE = re.compile(r"\b(?:mat|na|nahi|nahin)\b|(?<![\u0900-\u097f])(?:मत|न)\s|नहीं")
-_LOOK_BACK = 60
+_LOOK_BACK = 90
 # How far to look for the edges of a sentence. A limit keeps huge inputs fast.
 _SENTENCE_REACH = 300
 
@@ -43,11 +43,14 @@ def compile_pattern(pattern: str) -> re.Pattern[str]:
     return re.compile(pattern)
 
 
-_COMPILED: tuple[tuple[Rule, tuple[re.Pattern[str], ...], re.Pattern[str] | None], ...] = tuple(
+_COMPILED: tuple[
+    tuple[Rule, tuple[re.Pattern[str], ...], re.Pattern[str] | None, re.Pattern[str] | None], ...
+] = tuple(
     (
         rule,
         tuple(compile_pattern(p) for patterns in rule.patterns.values() for p in patterns),
         compile_pattern(rule.unless) if rule.unless else None,
+        compile_pattern(rule.quiet_when) if rule.quiet_when else None,
     )
     for rule in TEXT_RULES
 )
@@ -80,7 +83,9 @@ def find_text_signals(message: NormalisedText) -> list[Signal]:
     """Return at most one signal per rule: the first match that is a real request."""
     text = message.text
     signals: list[Signal] = []
-    for rule, patterns, unless in _COMPILED:
+    for rule, patterns, unless, quiet_when in _COMPILED:
+        if quiet_when is not None and quiet_when.search(text):
+            continue
         best: tuple[int, int] | None = None
         for pattern in patterns:
             for match in pattern.finditer(text):

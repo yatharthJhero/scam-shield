@@ -141,7 +141,6 @@ class Verdict:
     level: RiskLevel
     scam_type: ScamType | None
     score: int
-    rule_score: int
     signals: tuple[Signal, ...] = ()
 
 
