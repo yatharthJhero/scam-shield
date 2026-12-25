@@ -1,26 +1,111 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+  Risk is never shown in green: green would read as "safe", which we cannot promise.
+  Marigold is reserved for the highlighter that marks suspicious words.
+*/
+@theme {
+  --color-ground: #eef1f5;
+  --color-paper: #ffffff;
+  --color-ink: #16213a;
+  --color-muted: #4a566b;
+  --color-line: #c9d1db;
+  --color-field: #7d8899;
+  --color-link: #1747a6;
+  --color-marker: #ffd84d;
+  --color-marker-soft: #fff0b8;
+  --color-danger: #a3231b;
+  --color-danger-soft: #fcebe9;
+  --color-caution: #7a4a00;
+  --color-caution-soft: #fff4da;
+  --color-calm: #2c4a6e;
+  --color-calm-soft: #e6edf6;
+  --font-sans: var(--font-mukta), "Noto Sans Devanagari", system-ui, sans-serif;
+  --radius-card: 10px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html {
+    scroll-padding-top: 1rem;
+  }
+  body {
+    background: var(--color-ground);
+    color: var(--color-ink);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1,
+  h2,
+  h3 {
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  a:not([class]) {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-link);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .card {
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+  }
+  .field {
+    width: 100%;
+    background: var(--color-paper);
+    border: 1.5px solid var(--color-field);
+    border-radius: 6px;
+    padding: 0.625rem 0.75rem;
+  }
+  .field::placeholder {
+    color: #5d687b;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    padding: 0.5rem 1.25rem;
+    border-radius: 6px;
+    font-weight: 600;
+    background: var(--color-ink);
+    color: white;
+  }
+  .button:hover {
+    background: #26365a;
+  }
+  .button:disabled {
+    background: #6b7588;
+    cursor: not-allowed;
+  }
+  .button-quiet {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-ink);
+  }
+  .button-quiet:hover {
+    background: var(--color-calm-soft);
+  }
 }

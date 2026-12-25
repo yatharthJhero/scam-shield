@@ -27,3 +27,5 @@ ml/data/processed/
 Thumbs.db
 .vscode/*
 !.vscode/settings.json
+
+frontend/public/ocr/
