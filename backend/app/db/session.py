@@ -15,8 +15,11 @@ def get_engine() -> Engine:
         engine = create_engine(url, hide_parameters=True, connect_args={"check_same_thread": False})
 
         @event.listens_for(engine, "connect")
-        def enable_foreign_keys(connection, _record) -> None:  # type: ignore[no-untyped-def]
+        def configure_sqlite(connection, _record) -> None:  # type: ignore[no-untyped-def]
             connection.execute("PRAGMA foreign_keys=ON")
+            # Without write-ahead logging, a few users at once wait seconds for the file lock.
+            connection.execute("PRAGMA journal_mode=WAL")
+            connection.execute("PRAGMA synchronous=NORMAL")
 
         return engine
     # The free database sleeps when idle, so test a connection before using it.

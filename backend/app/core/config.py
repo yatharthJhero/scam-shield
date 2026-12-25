@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     analyze_per_minute: int = 30
     global_analyze_per_minute: int = 600
     login_per_minute: int = 5
+    global_login_per_minute: int = 20
+    stats_per_minute: int = 30
     session_hours: int = 8
 
     @field_validator("database_url")

@@ -70,4 +70,11 @@ def limit_analyze(request: Request) -> None:
 
 
 def limit_login(request: Request) -> None:
-    _check(limiter.allow(f"login:{client_ip(request)}", get_settings().login_per_minute))
+    settings = get_settings()
+    _check(limiter.allow(f"login:{client_ip(request)}", settings.login_per_minute))
+    # Checking a password is slow on purpose, so many addresses together could keep the CPU busy.
+    _check(limiter.allow("login:everyone", settings.global_login_per_minute))
+
+
+def limit_stats(request: Request) -> None:
+    _check(limiter.allow(f"stats:{client_ip(request)}", get_settings().stats_per_minute))

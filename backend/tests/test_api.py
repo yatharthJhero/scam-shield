@@ -8,6 +8,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select, text, update
 
 from app.api import analysis as analysis_routes
+from app.core.config import get_settings
 from app.create_admin import save_admin
 from app.db.models import AdminSession, Analysis, Base, Feedback, utc_now
 from app.db.session import get_engine, new_session
@@ -231,6 +232,25 @@ def test_login_rate_limit(client: TestClient) -> None:
         for _ in range(6)
     ]
     assert codes[-1] == 429
+
+
+def test_logins_are_also_limited_for_everyone_together(
+    client: TestClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(get_settings(), "trusted_proxy_hops", 1)
+    codes = [
+        client.post(
+            f"{V1}/admin/login",
+            json={"username": "a", "password": "b"},
+            headers={"X-Forwarded-For": f"10.0.0.{n}"},
+        ).status_code
+        for n in range(21)
+    ]
+    assert codes == [401] * 20 + [429]
+
+
+def test_stats_rate_limit(client: TestClient) -> None:
+    assert [client.get(f"{V1}/stats").status_code for _ in range(31)][-1] == 429
 
 
 def test_login_from_another_website_is_refused(client: TestClient) -> None:

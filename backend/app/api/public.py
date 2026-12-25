@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.core.rate_limit import limit_analyze
+from app.core.rate_limit import limit_analyze, limit_stats
 from app.core.redact import redact
 from app.db import repository
 from app.db.models import Analysis
@@ -52,6 +52,9 @@ def feedback(body: FeedbackRequest, db: Session = Depends(get_db)) -> FeedbackRe
     return FeedbackResponse(id=row.id, stored_text=row.redacted_text)
 
 
-@router.get("/stats", response_model=StatsResponse, tags=["service"], summary="Anonymous totals and trends")
+@router.get(
+    "/stats", response_model=StatsResponse, tags=["service"],
+    dependencies=[Depends(limit_stats)], summary="Anonymous totals and trends",
+)  # fmt: skip
 def stats(db: Session = Depends(get_db)) -> StatsResponse:
     return StatsResponse.model_validate(repository.stats(db))

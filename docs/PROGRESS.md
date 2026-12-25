@@ -6,7 +6,7 @@ Read this first when starting a new session, then `git log`.
 - [x] 1 Rules-based product: engine, API, checker page, QR, CI, deployment files
 - [x] 2 ML system: data, training, evaluation, integrated into the engine
 - [x] 3 Full features: OCR, job checker, feedback, statistics, admin, Learn, Help Now, Hindi
-- [ ] 4 Production quality: security, accessibility, performance, end-to-end tests, load test
+- [ ] 4 Production quality: done except going online, which needs logins (see NEEDS_ME.md)
 - [ ] 5 Interview preparation documents
 
 ## Done
@@ -17,4 +17,4 @@ Read this first when starting a new session, then `git log`.
 - Browser and accessibility tests on desktop and phone sizes (`frontend/e2e`)
 
 ## Exact next step
-- Milestone 4: written documents, security review, load test, production build check
+- Milestone 5: LEARN_THIS_PROJECT.md, exercises, INTERVIEW_PREP.md, final README

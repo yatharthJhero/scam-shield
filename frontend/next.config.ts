@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     // Admin calls go through this website's own address, so the login cookie is first-party
     // even though the API runs on another domain.
-    return [{ source: "/backend/:path*", destination: `${apiUrl}/api/v1/:path*` }];
+    return [{ source: "/backend/admin/:path*", destination: `${apiUrl}/api/v1/admin/:path*` }];
   },
 };
 
