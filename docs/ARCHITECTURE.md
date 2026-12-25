@@ -106,3 +106,5 @@ On the development laptop, which was busy with other programs. Production on 0.1
 | 20 | 42 | 401 ms | 997 ms | 0 |
 
 - One API process used 108 MB of memory during an earlier run.
+
+Page speed of the start page with Lighthouse on this laptop, simulating a phone on a slow network: performance 88 and accessibility 100 out of 100, main text after 3.1 seconds, 328 KB in total. Before the Hindi fonts were loaded only when needed, it was 76, 4.2 seconds and 457 KB.

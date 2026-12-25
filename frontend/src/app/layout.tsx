@@ -8,8 +8,10 @@ import { LanguageProvider } from "@/lib/i18n";
 import "./globals.css";
 
 // Mukta was drawn for Devanagari and Latin together, so Hindi and English match.
+// "subsets" only decides what is loaded first. The browser fetches the Hindi files when Hindi
+// text appears, which saves English readers about 130 KB before the first text.
 const mukta = Mukta({
-  subsets: ["devanagari", "latin"],
+  subsets: ["latin"],
   weight: ["400", "600", "700"],
   variable: "--font-mukta",
   display: "swap",
