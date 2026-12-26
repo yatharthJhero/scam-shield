@@ -3,7 +3,7 @@ import type { Lang } from "@/lib/types";
 /** Measured on the frozen test set. A test compares these with ml/reports/results.json. */
 export const measured = {
   scams: 1388,
-  scamsFlagged: 1017,
+  scamsFlagged: 1019,
   genuine: 965,
   genuineFlagged: 23,
   bank: 167,

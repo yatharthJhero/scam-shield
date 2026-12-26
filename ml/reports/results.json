@@ -24,20 +24,20 @@
       ]
     },
     "Rules only": {
-      "precision": 0.9881,
-      "recall": 0.1196,
-      "f1": 0.2134,
+      "precision": 0.9882,
+      "recall": 0.1203,
+      "f1": 0.2145,
       "false_positive_rate": 0.0021,
       "confusion": {
-        "caught": 166,
-        "missed": 1222,
+        "caught": 167,
+        "missed": 1221,
         "false_alarms": 2,
         "correctly_quiet": 963
       },
-      "pr_auc": 0.6666,
+      "pr_auc": 0.6672,
       "f1_range": [
-        0.177,
-        0.2562
+        0.1787,
+        0.2569
       ]
     },
     "Model only": {
@@ -59,19 +59,19 @@
     },
     "Rules + model": {
       "precision": 0.9779,
-      "recall": 0.7327,
-      "f1": 0.8377,
+      "recall": 0.7341,
+      "f1": 0.8387,
       "false_positive_rate": 0.0238,
       "confusion": {
-        "caught": 1017,
-        "missed": 371,
+        "caught": 1019,
+        "missed": 369,
         "false_alarms": 23,
         "correctly_quiet": 942
       },
-      "pr_auc": 0.9851,
+      "pr_auc": 0.9852,
       "f1_range": [
-        0.8159,
-        0.8556
+        0.8173,
+        0.8568
       ]
     }
   },
@@ -91,13 +91,13 @@
       "genuine_called_high": 1
     },
     "hindi": {
-      "precision": 0.6667,
-      "recall": 0.5217,
-      "f1": 0.5854,
+      "precision": 0.7,
+      "recall": 0.6087,
+      "f1": 0.6512,
       "false_positive_rate": 0.2143,
       "confusion": {
-        "caught": 12,
-        "missed": 11,
+        "caught": 14,
+        "missed": 9,
         "false_alarms": 6,
         "correctly_quiet": 22
       },
@@ -345,8 +345,8 @@
   },
   "cost": {
     "whole_analysis": {
-      "median_ms": 1.28,
-      "p95_ms": 4.57
+      "median_ms": 1.4,
+      "p95_ms": 4.31
     },
     "model_file_mb": 0.29,
     "model_memory_mb": 7.5

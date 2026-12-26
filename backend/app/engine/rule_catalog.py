@@ -64,6 +64,12 @@ BRANCH_VISIT = (
     r"(?s)\A(?!.*(?:https?:|www\.|\bclick here|(?<!\d)[6-9](?:[\s-]?\d){9}))"
     r".*(?:\b(?:visit|nearest|home|nazdeeki|najdiki|nazdiki)\b.{0,40}\b(?:branch|store)\b|शाखा (?:में|जा)|नजदीकी.{0,30}(?:शाखा|स्टोर))"
 )
+# Codes that switch on call forwarding: *21*, *61*, *62*, *67* and *401*, also written "star 401 star".
+# A short number after the code ("*21*100#") is an operator's own menu, not a phone number.
+FORWARD_CODE = (
+    r"(?:(?<![\d*])\*{1,2} ?(?:21|61|62|67|401) ?\*|\bstar ?(?:21|61|62|67|401) ?star\b)(?! ?\d{1,6}[#*])"
+)
+FULL_NUMBER = r"\+?\d(?:[ -]?\d){9,12}"
 PAY = r"(?:\bpay\b|\bdeposit\b|\btransfer\b|\bsend\b|\bremit\b|\bsubmit\b)"
 
 TEXT_RULES: tuple[Rule, ...] = (
@@ -97,6 +103,41 @@ TEXT_RULES: tuple[Rule, ...] = (
         },
         # Drivers and delivery staff really do ask for a delivery OTP. Advice about fraudsters is not a request.
         unless=r"fraudster|report (?:scam|fraud|spam)|scammer|beware|savdhan|सावधान|धोखेबाज|(?:delivery|captain|driver|rider|ride|trip|pickup)(?!.*(?:cancel|refund|block|kyc))|customer care number",
+    ),
+    Rule(
+        id="call_forwarding_code",
+        group="secret",
+        weight=60,
+        floor=RiskLevel.HIGH,
+        types=(T.CALL_FORWARDING,),
+        title=Bilingual(
+            "Asks you to dial a call forwarding code", "कॉल फ़ॉरवर्ड करने वाला कोड डायल करने को कहा गया है"
+        ),
+        explanation=Bilingual(
+            "Codes such as *21* or *401* followed by a number send your calls to that number. The other person can then receive your bank's calls and the codes read out in them.",
+            "*21* या *401* जैसे कोड के बाद नंबर लगाकर डायल करने से आपकी कॉल उस नंबर पर जाने लगती हैं। फिर बैंक की कॉल और उनमें बताए गए कोड सामने वाले को मिल सकते हैं।",
+        ),
+        patterns={
+            "english": (
+                rf"\b(?:dial|call|press|type|enter)\b~{{40}}{FORWARD_CODE}",
+                rf"{FORWARD_CODE} ?{FULL_NUMBER}",
+            ),
+            "hinglish": (
+                rf"{FORWARD_CODE}~{{40}}\b(?:dial|call|type|press|enter) (?:kar\w*|kijiye|kijiyega|kr\w*)\b",
+            ),
+            "hindi": (rf"{FORWARD_CODE}~{{40}}(?:डायल|कॉल|टाइप|दबाएं|दबाइए)",),
+        },
+        # Its own check for "do not dial": in "could not be delivered, dial ..." the "not" is about the parcel.
+        respects_negation=False,
+        unless=(
+            r"fraudster|scammer|beware|savdhan|सावधान|धोखेबाज|forwarding (?:scam|fraud)"
+            r"|\b(?:never|do not|don'?t|donot|not to|should not|shouldn'?t|must not|avoid|without)\b(?: ever| please)? (?:dial|call|press|typ|enter)"
+            r"|\b(?:never|not|won'?t|no one|nobody)\b(?: \w+){0,2} asks?\b"
+            r"|\b(?:dial|call|type|press|enter) (?:mat|na|nahin?)\b(?! toh?\b)|\b(?:mat|kabhi na|kabhi nahin?) (?:dial|call|type|press|enter)\b"
+            r"|(?:डायल|कॉल|टाइप) (?:कभी )?(?:मत|न|नहीं)(?![\u0900-\u097f])(?! तो)|(?:मत|न) (?:डायल|कॉल|टाइप)"
+        ),
+        # An operator's help text says openly what the code does and leaves the number for you to fill in.
+        quiet_when=rf"(?s)\A(?!.*{FORWARD_CODE} ?{FULL_NUMBER}).*(?:\bforward|\bdivert|फॉरवर्ड)",
     ),
     Rule(
         id="pin_to_receive",

@@ -18,4 +18,5 @@ Read this first when starting a new session, then `git log`.
 
 ## Exact next step
 - Nothing left to build. Put it online with docs/NEEDS_ME.md, then add the address to README.md
-- Ideas: rule for call forwarding codes (exercise 3), more real Hindi data, a fresh test set
+- Added on 26 December 2026: call forwarding scams, and the "or else" fix (problem 13 in CHALLENGES.md)
+- Ideas: more real Hindi data, a fresh test set

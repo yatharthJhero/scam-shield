@@ -3,10 +3,24 @@
 RULE_CASES: dict[str, tuple[list[str], list[str]]] = {
     "ask_secret": (
         ["Please share your OTP to continue", "Send me the 6 digit OTP you received", "Apna OTP bataiye sir jaldi",
-         "कृपया अपना ओटीपी बताएं", "Do not worry, share your OTP with our officer", "Reply with your ATM PIN", "Share your O.T.P now"],
+         "कृपया अपना ओटीपी बताएं", "Do not worry, share your OTP with our officer", "Reply with your ATM PIN", "Share your O.T.P now",
+         "Apna OTP batao, nahi to account band ho jayega", "अपना ओटीपी बताएं, नहीं तो खाता बंद हो जाएगा",
+         "Your parcel could not be delivered, share your OTP to reschedule it"],
         ["Never share your OTP with anyone", "123456 is your OTP. Do not share it with anyone.", "OTP kisi ko mat batayein",
          "अपना ओटीपी किसी को न बताएं", "Bank never asks you to share your PIN", "Share OTP 4521 with the delivery agent to get your order",
          "Send me your address with pin code", "Share your OTP with nobody"],
+    ),
+    "call_forwarding_code": (
+        ["Dial *401*9876543210# to activate your delivery", "Parcel ke liye *401*9876543210# dial karein",
+         "अपने फ़ोन से *401*9876543210# डायल करें", "Your parcel could not be delivered, dial *21*9876543210# to reschedule",
+         "*21*98765 43210# dial karo, nahi to parcel wapas jayega", "Reschedule delivery:\n**61*+919876543210#",
+         "Please dial star 401 star and then the number of our delivery boy", "डिलीवरी के लिए *६७*९८७६५४३२१०# डायल करें, नहीं तो पार्सल लौट जाएगा",
+         "To stop call forwarding dial *21*9876543210#", "Do not worry, dial *67*9876543210# and your SIM will work"],
+        ["Never dial *401* codes that a caller gives you", "Dial *123# to check your balance", "*401* dial mat karein",
+         "Do not dial *21*9876543210# if a caller asks", "*21*9876543210# कभी डायल न करें", "*21*9876543210# डायल मत करें",
+         "We will never ask you to dial *401* followed by a number", "To forward your calls dial *21*<number>#. To stop, dial ##21#",
+         "If you dialled it by mistake, dial ##002# to cancel", "Dial *99*21*1# for mobile banking", "Dial *21*100# for data offers",
+         "Beware of callers who tell you to dial *21*9876543210#", "Your A/c **21 is credited with Rs 9876543210"],
     ),
     "pin_to_receive": (
         ["Scan it and enter your UPI PIN to receive the money.", "To receive Rs 5000 scan this QR code", "QR scan karo paise aa jayenge",

@@ -1,17 +1,17 @@
 # Exercise solutions
 
-Try first. The code for 3 and 5 was applied to the project, tested, and removed again.
+Try first. The code for 5 was applied to the project, tested, and removed again. The answer to 3 is in the project.
 
 ## 1. Results by hand
 
 | | Flagged | Not flagged |
 |---|---|---|
-| Scam | 1,017 | 371 |
+| Scam | 1,019 | 369 |
 | Genuine | 23 | 942 |
 
-- Precision = 1017 / (1017 + 23) = **97.8%**
-- Recall = 1017 / (1017 + 371) = **73.3%**
-- F1 = 2 × 0.978 × 0.733 / (0.978 + 0.733) = **0.838**
+- Precision = 1019 / (1019 + 23) = **97.8%**
+- Recall = 1019 / (1019 + 369) = **73.4%**
+- F1 = 2 × 0.978 × 0.734 / (0.978 + 0.734) = **0.839**
 - False positive rate = 23 / (23 + 942) = **2.4%**
 
 ## 2. The emoji
@@ -20,50 +20,11 @@ Try first. The code for 3 and 5 was applied to the project, tested, and removed 
 
 ## 3. The call forwarding rule
 
-```diff
-diff --git a/backend/app/engine/rule_catalog.py b/backend/app/engine/rule_catalog.py
---- a/backend/app/engine/rule_catalog.py
-+++ b/backend/app/engine/rule_catalog.py
-@@ -98,6 +98,22 @@ TEXT_RULES: tuple[Rule, ...] = (
-         # Drivers and delivery staff really do ask for a delivery OTP. Advice about fraudsters is not a request.
-         unless=r"fraudster|report (?:scam|fraud|spam)|scammer|beware|savdhan|सावधान|धोखेबाज|(?:delivery|captain|driver|rider|ride|trip|pickup)(?!.*(?:cancel|refund|block|kyc))|customer care number",
-     ),
-+    Rule(
-+        id="call_forwarding_code",
-+        group="secret",
-+        weight=40,
-+        types=(T.OTHER,),
-+        title=Bilingual("Asks you to dial a call forwarding code", "कॉल फ़ॉरवर्ड करने वाला कोड डायल करने को कहा गया है"),
-+        explanation=Bilingual(
-+            "Codes such as *401* send your calls to another number. The other person could then receive codes that are read out in a call.",
-+            "*401* जैसे कोड आपकी कॉल किसी दूसरे नंबर पर भेज देते हैं। फिर कॉल पर बताए जाने वाले कोड सामने वाले को मिल सकते हैं।",
-+        ),
-+        patterns={
-+            "english": (r"\b(?:dial|call|press|type)\b~\*(?:21|401)\*",),
-+            "hinglish": (r"\*(?:21|401)\*~\b(?:dial|call|type) (?:karo|karein|kare|kijiye)\b",),
-+            "hindi": (r"\*(?:21|401)\*~डायल",),
-+        },
-+    ),
-     Rule(
-         id="pin_to_receive",
-         group="secret",
-diff --git a/backend/tests/rule_cases.py b/backend/tests/rule_cases.py
---- a/backend/tests/rule_cases.py
-+++ b/backend/tests/rule_cases.py
-@@ -8,6 +8,10 @@ RULE_CASES: dict[str, tuple[list[str], list[str]]] = {
-          "अपना ओटीपी किसी को न बताएं", "Bank never asks you to share your PIN", "Share OTP 4521 with the delivery agent to get your order",
-          "Send me your address with pin code", "Share your OTP with nobody"],
-     ),
-+    "call_forwarding_code": (
-+        ["Dial *401*9876543210# to activate your delivery", "Parcel ke liye *401*9876543210# dial karein", "अपने फ़ोन से *401*9876543210# डायल करें"],
-+        ["Never dial *401* codes that a caller gives you", "Dial *123# to check your balance", "*401* dial mat karein"],
-+    ),
-     "pin_to_receive": (
-         ["Scan it and enter your UPI PIN to receive the money.", "To receive Rs 5000 scan this QR code", "QR scan karo paise aa jayenge",
-          "पैसे पाने के लिए अपना पिन डालें", "Accept the collect request to get your refund"],
-```
+Compare yours with `call_forwarding_code` in `rule_catalog.py`. Different patterns are fine if the tests pass.
 
-`respects_negation` is on by default, so "never dial" stays quiet. The weight is 40, so the rule alone gives Suspicious; together with other signs it can become High. Before shipping it, find an official source for the codes and add it to `SOURCES.md`, then run `ml\run_all.py`.
+With `respects_negation=True`, "Your parcel could not be delivered, dial \*21\*…" may stay quiet: the general check looks for words such as "not" anywhere earlier in the sentence and cannot tell what they belong to. So this rule switches it off and uses `unless` to look for "do not dial" itself.
+
+The other traps are operators' own menus (`*21*100#`), honest help texts with a blank for the number (`*21*<number>#`), and "dial karo, **nahi to** parcel wapas jayega", where "nahi to" means "or else".
 
 ## 4. Reading mistakes
 

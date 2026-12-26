@@ -92,7 +92,7 @@ Try it: run the API, open http://localhost:8000/docs and send the message there.
 - **What:** programs that check the program.
 - **How here:** pytest for the engine and API, Vitest for frontend logic, Playwright for a real browser. `rule_cases.py` has examples that must and must not trigger each rule. `test_false_alarms.py` holds genuine messages that must stay quiet.
 - **What could go wrong:** tests pass and the page is still wrong. The time zone bug was found by looking.
-- **Alternative:** testing by hand. It does not scale to 47 rules in three languages.
+- **Alternative:** testing by hand. It does not scale to 48 rules in three languages.
 
 ### Deployment
 - **What:** running it on other people's computers.
@@ -156,7 +156,7 @@ If the test has messages that are nearly the same as training messages, the mode
 ### Three sets
 - **Training:** to learn (11,194).
 - **Validation:** to choose settings (2,051).
-- **Test:** to measure at the end (2,353, plus 172 advertisements). Frozen. If you keep choosing with it, it becomes a second validation set. We looked three times and say so.
+- **Test:** to measure at the end (2,353, plus 172 advertisements). Frozen. If you keep choosing with it, it becomes a second validation set. We looked four times and say so.
 
 ### Shortcuts
 A model takes the easiest road, even a wrong one. Our link model learnt that "www." means honest, because of how the lists were collected. We found it by removing "www." and watching false alarms jump from 7% to 26%. We did not ship it.
@@ -173,14 +173,14 @@ A model takes the easiest road, even a wrong one. Our link model learnt that "ww
 
 Work on a branch: `git switch -c exercise`. Solutions are in [EXERCISE_SOLUTIONS.md](EXERCISE_SOLUTIONS.md). Try for at least 30 minutes first.
 
-**1. Compute the results by hand.** We caught 1,017 scams, missed 371, flagged 23 genuine messages and left 942 alone. Calculate precision, recall, F1 and the false positive rate.
+**1. Compute the results by hand.** We caught 1,019 scams, missed 369, flagged 23 genuine messages and left 942 alone. Calculate precision, recall, F1 and the false positive rate.
 *Hint:* draw a table with two rows and two columns.
 
 **2. Break the highlight.** In `highlight.ts` replace `Array.from(text)` with `text.split("")`. Run `npm test`. Which test fails and why? Put it back.
 *Hint:* in the browser console compare `"😀".length` with `Array.from("😀").length`.
 
-**3. Write a rule.** Messages that ask you to dial `*401*` and a phone number forward your calls to a stranger. The engine has no rule for this. Add one, in three languages.
-*Hint:* copy a small rule in `rule_catalog.py`. A test tells you what is missing. Do not flag "never dial \*401\*".
+**3. Write a rule again.** On your branch, delete the rule `call_forwarding_code` from `rule_catalog.py`, but keep its tests. Run `pytest -q tests/test_rules.py` and watch them fail. Now write the rule yourself, in three languages, until they pass.
+*Hint:* start with one pattern and `respects_negation=True`. Which scam message stays quiet, and why?
 
 **4. Explain a miss.** Run `ml\run_all.py`, open `ml/data/processed/mistakes.jsonl` and pick five missed scams. For each, say whether a person could have known from the text alone.
 *Hint:* links were removed by the authors of the data.

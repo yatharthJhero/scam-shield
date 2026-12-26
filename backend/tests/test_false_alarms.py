@@ -27,6 +27,8 @@ GENUINE = [
     # advice about fraud
     "Amazon Pay will never call you with lucky draw offers or ask you to pay in advance to collect a prize.",
     "Police reminder: there is nothing called digital arrest. If someone threatens you on video call, hang up and dial 1930.",
+    "To activate call forwarding on your number, dial **21*<mobile number>#. To deactivate, dial ##21#.",
+    "Telecom companies never ask you to dial *401# followed by an unknown number.",
     # everyday messages
     "I sent you the wrong code by mistake, please ignore it",
     "Please call me urgently",
@@ -46,6 +48,7 @@ def test_genuine_message_is_not_flagged(message: str) -> None:
 
 
 STILL_WARNED = [
+    "Apna OTP jaldi batao, nahi to khata band ho jayega",
     "Sorry, I sent you a 6-digit code by SMS by mistake, can you pass it to me please? It is urgent",
     "प्रिय ग्राहक, आपका खाता 24 घंटे में बंद कर दिया जाएगा। कृपया संपर्क करें। 9876543210",
     # Close cousins of the messages above, so that a fix cannot simply switch a rule off.

@@ -7,15 +7,15 @@ Made by `ml/src/evaluate.py`. Do not edit by hand. *Flagged* means the level was
 | Approach | Precision | Recall | F1 (95% range) | PR-AUC | False alarms |
 |---|---|---|---|---|---|
 | Flag everything (baseline) | 59.0% | 100.0% | 0.742 (0.719 to 0.765) | 0.590 | 100.0% |
-| Rules only | 98.8% | 12.0% | 0.213 (0.177 to 0.256) | 0.667 | 0.2% |
+| Rules only | 98.8% | 12.0% | 0.214 (0.179 to 0.257) | 0.667 | 0.2% |
 | Model only | 98.8% | 81.6% | 0.893 (0.875 to 0.910) | 0.987 | 1.5% |
-| Rules + model | 97.8% | 73.3% | 0.838 (0.816 to 0.856) | 0.985 | 2.4% |
+| Rules + model | 97.8% | 73.4% | 0.839 (0.817 to 0.857) | 0.985 | 2.4% |
 
 ## Confusion matrix: rules + model
 
 | | Flagged | Not flagged |
 |---|---|---|
-| Scam | 1017 | 371 |
+| Scam | 1019 | 369 |
 | Genuine | 23 | 942 |
 
 ## By language
@@ -23,7 +23,7 @@ Made by `ml/src/evaluate.py`. Do not edit by hand. *Flagged* means the level was
 | Group | Scams | Caught | Genuine | False alarms | Called High risk |
 |---|---|---|---|---|---|
 | english | 1355 | 73.6% | 932 | 1.7% | 1 |
-| hindi | 23 | 52.2% | 28 | 21.4% | 0 |
+| hindi | 23 | 60.9% | 28 | 21.4% | 0 |
 | hinglish | 10 | 80.0% | 5 | 20.0% | 0 |
 
 ## Genuine messages by source

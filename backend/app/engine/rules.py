@@ -8,21 +8,25 @@ from app.engine.types import NormalisedText, Signal
 
 _SENTENCE_END = re.compile(r"[!?\n।]|\.(?=\s|$)(?<!rs\.)(?<!no\.)(?<!a/c\.)")
 
+# "nahi to" and "नहीं तो" mean "or else": they add a threat and do not negate anything.
 # "never", "do not", ... but not "do not ignore/delay", which pushes the reader to act,
-# and not "if you do not", which is a threat.
+# and not "if you do not", which is a threat. "Could not be delivered" only
+# describes a problem.
 _NEGATOR_BEFORE = re.compile(
     r"(?<!if you )(?<!if u )\b(?:never|do not|don'?t|donot|does not|doesn'?t|will not|won'?t|not to|no need to|"
     r"should not|shouldn'?t|must not|nobody|no one|no|not|without|zero|avoid|refrain from|kabhi)\b"
     r"(?!\s+(?:ignore|delay|worry|miss|wait|panic|be late|hesitate|interview|exam|test|experience|doubt|problem|"
-    r"later than|documents?|only))"
-    r"|कभी|नहीं|(?<![\u0900-\u097f])(?:मत|न)\s"
+    r"later than|documents?|only|(?:be |been |yet )?(?:delivered|updated|verified|completed|linked)))"
+    r"|कभी|नहीं(?! तो)|(?<![\u0900-\u097f])(?:मत|न)\s"
 )
 _NEGATOR_AFTER = re.compile(
-    r"^[^.!?\n।]{0,22}?(?:\b(?:mat|na|nahi|nahin|not|never)\b|मत|नहीं|(?<![\u0900-\u097f])न(?![\u0900-\u097f])|"
+    r"^[^.!?\n।]{0,22}?(?:\b(?:mat|na|nahi|nahin|not|never)\b(?! toh?\b)|मत|नहीं(?! तो)|(?<![\u0900-\u097f])न(?![\u0900-\u097f])|"
     r"\bwith (?:no ?one|nobody)\b)"
 )
 # Hindi and Hinglish put the "not" just before the verb: "OTP kisi ko mat batayein".
-_NEGATOR_INSIDE = re.compile(r"\b(?:mat|na|nahi|nahin)\b|(?<![\u0900-\u097f])(?:मत|न)\s|नहीं")
+_NEGATOR_INSIDE = re.compile(
+    r"\b(?:mat|na|nahi|nahin)\b(?! toh?\b)|(?<![\u0900-\u097f])(?:मत|न)\s|नहीं(?! तो)"
+)
 _LOOK_BACK = 90
 # How far to look for the edges of a sentence. A limit keeps huge inputs fast.
 _SENTENCE_REACH = 300

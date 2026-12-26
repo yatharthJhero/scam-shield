@@ -14,12 +14,12 @@ from app.engine.types import AnalysisResult, Extracted, NormalisedText, Signal, 
 from app.engine.upi import check_upi
 from app.engine.urls import check_url
 
-ENGINE_VERSION = "1.0.0"
+ENGINE_VERSION = "1.1.0"
 _MIN_WORDS = 3
 _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[a-z]{2,}")
 _ASKS_FOR_RESPONSE = re.compile(
-    r"\b(?:click|tap|link|reply|respond|whatsapp|telegram|log ?[io]n|sign ?in|call|text|contact|verify|confirm|"
-    r"karo|karein|kare|kijiye|bhejo|bheje|bhejiye)\b|लिंक|क्लिक|कॉल|संपर्क|सम्पर्क|भेजें|भेजिए|भेजो"
+    r"\b(?:click|tap|link|reply|respond|whatsapp|telegram|log ?[io]n|sign ?in|call(?! forward)|text|contact|verify|confirm|"
+    r"karo|karein|kare|kijiye|bhejo|bheje|bhejiye)\b|लिंक|क्लिक|कॉल(?! फॉरवर्ड)|संपर्क|सम्पर्क|भेजें|भेजिए|भेजो"
 )
 MAX_TEXT_LENGTH = 5_000  # longer than any SMS or chat message; the API rejects more
 

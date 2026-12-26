@@ -19,6 +19,7 @@ TYPE_NAMES: dict[ScamType, Bilingual] = {
     ScamType.PHISHING_LINK: B("false website link", "नकली वेबसाइट का लिंक"),
     ScamType.MALICIOUS_APP: B("harmful app or screen-sharing scam", "खतरनाक ऐप या स्क्रीन शेयरिंग ठगी"),
     ScamType.REFUND_SUPPORT: B("false refund or customer care scam", "नकली रिफ़ंड या कस्टमर केयर ठगी"),
+    ScamType.CALL_FORWARDING: B("call forwarding scam", "कॉल फ़ॉरवर्डिंग ठगी"),
     ScamType.OTHER: B("scam of another kind", "किसी और तरह की ठगी"),
 }
 
@@ -123,6 +124,9 @@ _TYPE_STEP: dict[ScamType, Bilingual] = {
     ScamType.REFUND_SUPPORT: B(
         "Check your real bank balance or order in the official app. Do not send anything back yourself.",
         "आधिकारिक ऐप में अपना असली बैलेंस या ऑर्डर देखें। खुद से कुछ वापस न भेजें।"),
+    ScamType.CALL_FORWARDING: B(
+        "Do not dial the code. If you already did, dial ##002# now to cancel all call forwarding, then tell your bank.",
+        "यह कोड डायल न करें। अगर कर चुके हैं, तो अभी ##002# डायल करके हर तरह की कॉल फ़ॉरवर्डिंग बंद करें, फिर अपने बैंक को बताएँ।"),
 }  # fmt: skip
 
 

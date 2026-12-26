@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Copied from the text recognition package by the build. Not our code.
+    "public/ocr/**",
   ]),
 ]);
 

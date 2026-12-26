@@ -64,3 +64,10 @@
 
 ## 12. The computer
 Little free disk space ruled out a transformer. OneDrive made installs slow, because it syncs every small file. Keeping such projects outside OneDrive is better.
+
+## 13. "Or else" was read as "not"
+**Symptom:** "Apna OTP batao, nahi to account band ho jayega" (tell us your OTP or your account will be closed) did not trigger the OTP rule.
+**Cause:** "nahi" means "not", but "nahi to" means "or else". The check for "do not share" believed the message was a warning. In the same way, the "not" in "could not be delivered, share your OTP" silenced the rule.
+**Fix:** `rules.py` skips "nahi to", "नहीं तो" and "not delivered". It was found by writing test messages the way scammers write, while adding the call forwarding rule.
+**Result:** 14 of 23 Hindi scams caught instead of 12, with no new false alarm.
+**Lesson:** a safety exception can hide the exact thing you are looking for. Test the exceptions too.

@@ -1,0 +1,354 @@
+{
+  "engine": "rules + tfidf-lr-1.0.0",
+  "test": {
+    "scam": 1388,
+    "genuine": 965,
+    "spam": 172
+  },
+  "approaches": {
+    "Flag everything (baseline)": {
+      "precision": 0.5899,
+      "recall": 1.0,
+      "f1": 0.742,
+      "false_positive_rate": 1.0,
+      "confusion": {
+        "caught": 1388,
+        "missed": 0,
+        "false_alarms": 965,
+        "correctly_quiet": 0
+      },
+      "pr_auc": 0.5899,
+      "f1_range": [
+        0.7186,
+        0.7652
+      ]
+    },
+    "Rules only": {
+      "precision": 0.9881,
+      "recall": 0.1196,
+      "f1": 0.2134,
+      "false_positive_rate": 0.0021,
+      "confusion": {
+        "caught": 166,
+        "missed": 1222,
+        "false_alarms": 2,
+        "correctly_quiet": 963
+      },
+      "pr_auc": 0.6666,
+      "f1_range": [
+        0.177,
+        0.2562
+      ]
+    },
+    "Model only": {
+      "precision": 0.9878,
+      "recall": 0.8156,
+      "f1": 0.8934,
+      "false_positive_rate": 0.0145,
+      "confusion": {
+        "caught": 1132,
+        "missed": 256,
+        "false_alarms": 14,
+        "correctly_quiet": 951
+      },
+      "pr_auc": 0.9873,
+      "f1_range": [
+        0.8746,
+        0.9099
+      ]
+    },
+    "Rules + model": {
+      "precision": 0.9779,
+      "recall": 0.7327,
+      "f1": 0.8377,
+      "false_positive_rate": 0.0238,
+      "confusion": {
+        "caught": 1017,
+        "missed": 371,
+        "false_alarms": 23,
+        "correctly_quiet": 942
+      },
+      "pr_auc": 0.9851,
+      "f1_range": [
+        0.8159,
+        0.8556
+      ]
+    }
+  },
+  "advertising_flagged": 0.3721,
+  "by_language": {
+    "english": {
+      "precision": 0.9842,
+      "recall": 0.7358,
+      "f1": 0.8421,
+      "false_positive_rate": 0.0172,
+      "confusion": {
+        "caught": 997,
+        "missed": 358,
+        "false_alarms": 16,
+        "correctly_quiet": 916
+      },
+      "genuine_called_high": 1
+    },
+    "hindi": {
+      "precision": 0.6667,
+      "recall": 0.5217,
+      "f1": 0.5854,
+      "false_positive_rate": 0.2143,
+      "confusion": {
+        "caught": 12,
+        "missed": 11,
+        "false_alarms": 6,
+        "correctly_quiet": 22
+      },
+      "genuine_called_high": 0
+    },
+    "hinglish": {
+      "precision": 0.8889,
+      "recall": 0.8,
+      "f1": 0.8421,
+      "false_positive_rate": 0.2,
+      "confusion": {
+        "caught": 8,
+        "missed": 2,
+        "false_alarms": 1,
+        "correctly_quiet": 4
+      },
+      "genuine_called_high": 0
+    }
+  },
+  "genuine_by_source": {
+    "bank_format_akhilnarang": {
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "correctly_quiet": 32
+      },
+      "genuine_called_high": 0
+    },
+    "bank_format_omoi": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0244,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 1,
+        "correctly_quiet": 40
+      },
+      "genuine_called_high": 0
+    },
+    "bank_format_saurabhgupta": {
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "correctly_quiet": 11
+      },
+      "genuine_called_high": 0
+    },
+    "bank_format_swaraj": {
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "correctly_quiet": 11
+      },
+      "genuine_called_high": 0
+    },
+    "bank_format_tinward": {
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "correctly_quiet": 10
+      },
+      "genuine_called_high": 0
+    },
+    "bank_format_tvr": {
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "correctly_quiet": 34
+      },
+      "genuine_called_high": 0
+    },
+    "bank_format_xpenc": {
+      "precision": null,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 0,
+        "correctly_quiet": 28
+      },
+      "genuine_called_high": 0
+    },
+    "imc2025": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.3333,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 14,
+        "correctly_quiet": 28
+      },
+      "genuine_called_high": 0
+    },
+    "imc2025_hindi": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.1892,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 7,
+        "correctly_quiet": 30
+      },
+      "genuine_called_high": 0
+    },
+    "mishra_soni": {
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0,
+      "false_positive_rate": 0.0014,
+      "confusion": {
+        "caught": 0,
+        "missed": 0,
+        "false_alarms": 1,
+        "correctly_quiet": 718
+      },
+      "genuine_called_high": 1
+    }
+  },
+  "by_type": {
+    "authority_threat": {
+      "messages": 1,
+      "rules": 0.0,
+      "rules_and_model": 1.0
+    },
+    "bank_kyc": {
+      "messages": 569,
+      "rules": 0.1054,
+      "rules_and_model": 0.7434
+    },
+    "courier": {
+      "messages": 204,
+      "rules": 0.1029,
+      "rules_and_model": 0.7745
+    },
+    "family_emergency": {
+      "messages": 5,
+      "rules": 0.4,
+      "rules_and_model": 0.6
+    },
+    "investment": {
+      "messages": 21,
+      "rules": 0.1429,
+      "rules_and_model": 0.7143
+    },
+    "job_internship": {
+      "messages": 42,
+      "rules": 0.119,
+      "rules_and_model": 0.8333
+    },
+    "loan_app": {
+      "messages": 5,
+      "rules": 0.0,
+      "rules_and_model": 0.6
+    },
+    "lottery_prize": {
+      "messages": 96,
+      "rules": 0.3542,
+      "rules_and_model": 0.7812
+    },
+    "other": {
+      "messages": 88,
+      "rules": 0.0341,
+      "rules_and_model": 0.6023
+    },
+    "phishing_link": {
+      "messages": 171,
+      "rules": 0.0936,
+      "rules_and_model": 0.7485
+    },
+    "refund_support": {
+      "messages": 19,
+      "rules": 0.0,
+      "rules_and_model": 0.7368
+    },
+    "utility_bill": {
+      "messages": 124,
+      "rules": 0.0484,
+      "rules_and_model": 0.6694
+    }
+  },
+  "shortcut_checks": {
+    "genuine_flagged": 0.0145,
+    "genuine_flagged_after_adding_a_link": 0.058,
+    "scams_caught": 0.8156,
+    "scams_caught_without_links_and_numbers": 0.7169,
+    "ncsu_scams_caught": 0.9758,
+    "ncsu_scams_caught_when_that_source_was_never_seen": 0.9113,
+    "hindi_and_hinglish_with_synthetic_training_data": {
+      "precision": 0.8333,
+      "recall": 0.303,
+      "f1": 0.4444,
+      "false_positive_rate": 0.0606,
+      "confusion": {
+        "caught": 10,
+        "missed": 23,
+        "false_alarms": 2,
+        "correctly_quiet": 31
+      }
+    },
+    "hindi_and_hinglish_without_synthetic_training_data": {
+      "precision": 0.6,
+      "recall": 0.5455,
+      "f1": 0.5714,
+      "false_positive_rate": 0.3636,
+      "confusion": {
+        "caught": 18,
+        "missed": 15,
+        "false_alarms": 12,
+        "correctly_quiet": 21
+      }
+    }
+  },
+  "cost": {
+    "whole_analysis": {
+      "median_ms": 1.28,
+      "p95_ms": 4.57
+    },
+    "model_file_mb": 0.29,
+    "model_memory_mb": 7.5
+  }
+}

@@ -23,7 +23,7 @@ Say things in your own words. If you cannot explain a part without this page, sa
 3. **Architecture** (2 min): draw the picture from [ARCHITECTURE.md](ARCHITECTURE.md). Follow one message through it.
 4. **Engine** (2 min): points, caps, supporting signs, negation. Show "Share your OTP" and "Never share your OTP".
 5. **Machine learning** (2 min): grouping similar messages, frozen test set, the comparison table, the bank false alarms, the link model you did not ship.
-6. **Limits and next steps** (1 min): Hindi data, call forwarding scams, a fresh test set.
+6. **Limits and next steps** (1 min): Hindi data, scams that happen only on the phone, a fresh test set.
 
 ## Demo script, 2 minutes
 
@@ -49,7 +49,7 @@ Open the site two minutes before, because the free server sleeps.
 **3. How is it different from asking a chatbot?** The same input always gives the same answer, each reason points to words, it costs nothing to run, and I can measure its mistakes.
 **4. Why does it never say "safe"?** It sees only the text. A new scam can look perfect. A wrong "safe" does the most harm.
 **5. What was hardest?** Genuine bank messages that look like scams. The first look at the test set showed 26.9% false alarms on one bank source. I added more real formats, a separate limit for bank messages, and the rule that the model cannot warn alone if a message asks for nothing.
-**6. What would you do with another month?** Collect real Hindi messages with permission, cover call forwarding scams, and make a fresh test set.
+**6. What would you do with another month?** Collect real Hindi messages with permission, improve the weak Hindi results with them, and make a fresh test set.
 **7. Did you use AI tools?** Yes. See "Honest answers" below.
 
 ### Rules and engine
@@ -89,7 +89,7 @@ Open the site two minutes before, because the free server sleeps.
 **37. How do you know it learnt no shortcuts?** I added links to genuine messages, removed links from scams, and left out a whole source. It leans on links somewhat: false alarms rise from 1.45% to 5.8%.
 **38. Which model did you not ship?** The link model. It caught 88%, but removing "www." raised false alarms from 7% to 26%.
 **39. How did you use synthetic data?** Only for training, marked by source, never in a headline number. It cut false alarms in Hindi from 36% to 6%, but also lowered recall from 55% to 30%, for the model alone.
-**40. How good is Hindi?** Weak: 12 of 23 scams caught, 6 of 28 genuine messages flagged. The samples are too small for firm numbers.
+**40. How good is Hindi?** Weak: 14 of 23 scams caught, 6 of 28 genuine messages flagged. The samples are too small for firm numbers.
 **41. How do you treat class imbalance?** `class_weight="balanced"`, and metrics other than accuracy. *Follow-up: real life?* Most real messages are genuine, so real precision would be lower than in my test.
 **42. Is the probability calibrated?** Not checked. I use it to give points, and I do not show it to users.
 **43. Why not pickle?** Loading a pickle can run code. I export the numbers to JSON and use about 100 lines of Python. Training stops if the result differs from scikit-learn.
@@ -142,7 +142,7 @@ Say only what is true on that day. Do not claim users, accuracy above the measur
 | Part | Prove it to yourself by |
 |---|---|
 | Engine | doing exercise 3 without the solution |
-| Machine learning | explaining the comparison table and the three looks at the test set, and doing exercises 1 and 4 |
+| Machine learning | explaining the comparison table and the four looks at the test set, and doing exercises 1 and 4 |
 | API and database | doing exercise 5 and explaining a migration |
 | Frontend | doing exercise 2 and explaining `useCheck.ts` line by line |
 | Security | explaining login, cookie and CSRF token with a drawing |
@@ -153,7 +153,7 @@ Say only what is true on that day. Do not claim users, accuracy above the measur
 Use only what you can explain. Mention AI assistance if you are asked.
 
 - Built Scam Shield, a bilingual (English and Hindi) web app that explains warning signs in messages, links and UPI QR codes, with Next.js, TypeScript, FastAPI and PostgreSQL.
-- Combined about 50 explainable rules with a TF-IDF and logistic regression model: 97.8% precision and 73.3% recall on a frozen test set of 2,353 messages, with 1 false alarm in 167 genuine Indian bank message formats.
+- Combined about 50 explainable rules with a TF-IDF and logistic regression model: 97.8% precision and 73.4% recall on a frozen test set of 2,353 messages, with 1 false alarm in 167 genuine Indian bank message formats.
 - Compared four approaches on one test set and rejected a link model after a test showed it had learnt a shortcut.
 - Automated tests on PostgreSQL and in a real browser, including accessibility checks, with GitHub Actions.
 

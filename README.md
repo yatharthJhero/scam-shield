@@ -24,9 +24,9 @@ Measured on 1,388 reported scams and 965 genuine messages that were kept apart f
 
 | Approach | Precision | Recall | F1 | False alarms |
 |---|---|---|---|---|
-| Rules only | 98.8% | 12.0% | 0.213 | 0.2% |
+| Rules only | 98.8% | 12.0% | 0.214 | 0.2% |
 | Model only | 98.8% | 81.6% | 0.893 | 1.5% |
-| **Rules + model (used)** | 97.8% | 73.3% | 0.838 | 2.4% |
+| **Rules + model (used)** | 97.8% | 73.4% | 0.839 | 2.4% |
 
 It misses about one scam in four. It warned about 1 of 167 genuine Indian bank message formats. **Hindi is the weakest part:** 6 of 28 genuine Hindi messages were flagged, and there is little real data. The model alone has a better F1, but on validation data it flagged 4.9% of genuine bank messages, against none for the combination. Details: [model card](docs/MODEL_CARD.md).
 
@@ -111,7 +111,7 @@ $env:ANALYZE_PER_MINUTE = "1000000"; $env:GLOBAL_ANALYZE_PER_MINUTE = "1000000"
 ## Limits
 
 - It cannot check who sent a message or whether a website is honest.
-- It misses new and carefully written scams. A known gap: messages that ask you to dial a call forwarding code such as `*401*`.
+- It misses new and carefully written scams. Scams that arrive only as a phone call never reach it.
 - It is a student project, not run by the government, a bank or the police. It was built with the help of an AI coding assistant.
 
 **Lost money? Call 1930 and tell your bank.**

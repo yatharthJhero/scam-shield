@@ -16,9 +16,9 @@ It is **one sign among about 50**. It adds at most 40 points, and High risk star
 | Approach | Precision | Recall | F1 (95% range) | PR-AUC | False alarms |
 |---|---|---|---|---|---|
 | Flag everything | 59.0% | 100% | 0.742 (0.719 to 0.765) | 0.590 | 100% |
-| Rules only | 98.8% | 12.0% | 0.213 (0.177 to 0.256) | 0.667 | 0.2% |
+| Rules only | 98.8% | 12.0% | 0.214 (0.179 to 0.257) | 0.667 | 0.2% |
 | Model only | 98.8% | 81.6% | 0.893 (0.875 to 0.910) | 0.987 | 1.5% |
-| **Rules + model (used)** | 97.8% | 73.3% | 0.838 (0.816 to 0.856) | 0.985 | 2.4% |
+| **Rules + model (used)** | 97.8% | 73.4% | 0.839 (0.817 to 0.857) | 0.985 | 2.4% |
 
 - *Precision:* of the messages we flagged, how many were scams.
 - *Recall:* of all scams, how many we flagged. We miss about one in four.
@@ -35,7 +35,7 @@ The choice was made on validation data. There, the model alone flagged 4.9% of g
 | Language | Scams | Caught | Genuine | False alarms |
 |---|---|---|---|---|
 | English | 1,355 | 73.6% | 932 | 1.7% |
-| Hindi | 23 | 52.2% | 28 | 21.4% (6 messages) |
+| Hindi | 23 | 60.9% | 28 | 21.4% (6 messages) |
 | Hinglish | 10 | 80.0% | 5 | 20.0% (1 message) |
 
 The Hindi and Hinglish groups are far too small for firm conclusions, but **Hindi is clearly the weakest part**.
@@ -49,7 +49,7 @@ The Hindi and Hinglish groups are far too small for firm conclusions, but **Hind
 
 ## Cost
 
-Median 1.3 ms for a whole analysis (95% finish in 4.6 ms) on the development laptop, and 7.5 MB of memory for the model. Times change a little on every run.
+Median 1.4 ms for a whole analysis (95% finish in 4.3 ms) on the development laptop, and 7.5 MB of memory for the model. Times change a little on every run.
 
 ## Did it learn shortcuts?
 
@@ -69,11 +69,12 @@ These rows are for the model alone.
 
 ## How the test set was used
 
-It was looked at **three times**. The earlier looks are kept in `ml/reports/history`.
+It was looked at **four times**. The earlier looks are kept in `ml/reports/history`.
 
 1. First look: 26.9% false alarms on bank messages from a project the model had not seen, because "Not you? Call…" looked like a scam. That project was moved to training, six new bank projects were added and split before reading them, and limits for bank and Hindi false alarms were added to tuning.
 2. Second look: two rules were added after reading missed scams. Both patterns also exist in the training data. Recall changed from 73.1% to 73.3%.
-3. The numbers above.
+3. Third look: after 13 unconfirmed web addresses were removed. 1,017 scams caught, 23 false alarms.
+4. The numbers above, after the call forwarding rule and the "or else" fix (problem 13 in [CHALLENGES.md](CHALLENGES.md)). Neither came from reading test messages. Two more scams were caught, both in Hindi, and false alarms did not change.
 
 So the numbers are slightly optimistic. A new test set would be needed for a perfectly clean measurement.
 

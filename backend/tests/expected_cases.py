@@ -24,6 +24,11 @@ EXPECTED = [
     ("Like YouTube videos and earn Rs 3000 daily. Message on Telegram.", WARN, "task_earning"),
     ("Mummy my phone broke, this is my new number. Send 10000 urgently.", WARN, "family_emergency"),
     ("Aapka bijli connection aaj raat kat jayega. Turant is number par call karein.", WARN, "utility_bill"),
+    (
+        "Your parcel could not be delivered today. To confirm the address dial *21*9876543210# from your phone.",
+        HIGH,
+        "call_forwarding",
+    ),
     ("123456 is your OTP. Do not share it with anyone.", CLEAR, None),
     (
         "Rs 500 debited from A/c XX1234 on 12 Jan. Not you? Call the number on the back of your card.",

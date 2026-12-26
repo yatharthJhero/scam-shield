@@ -26,6 +26,7 @@ class ScamType(StrEnum):
     PHISHING_LINK = "phishing_link"
     MALICIOUS_APP = "malicious_app"
     REFUND_SUPPORT = "refund_support"
+    CALL_FORWARDING = "call_forwarding"
     OTHER = "other"
 
 
